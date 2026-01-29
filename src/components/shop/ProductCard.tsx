@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Heart, ShoppingCart, Eye, FileText, Image, Headphones, BookOpen } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 type ProductType = "image" | "pdf" | "audiobook" | "ebook";
 
 interface ProductCardProps {
+  id: number;
   image: string;
   title: string;
   creator: string;
@@ -32,6 +34,7 @@ const typeLabels: Record<ProductType, string> = {
 };
 
 const ProductCard = ({ 
+  id,
   image, 
   title, 
   creator, 
@@ -44,6 +47,12 @@ const ProductCard = ({
 }: ProductCardProps) => {
   const [isLiked, setIsLiked] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const { addToCart } = useCart();
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    addToCart({ id, image, title, creator, price, type });
+  };
 
   const discount = originalPrice ? Math.round((1 - price / originalPrice) * 100) : 0;
 
@@ -92,7 +101,7 @@ const ProductCard = ({
             <Button 
               size="icon" 
               className="w-10 h-10 rounded-full bg-primary hover:bg-primary/90"
-              onClick={(e) => e.stopPropagation()}
+              onClick={handleAddToCart}
             >
               <ShoppingCart className="w-5 h-5" />
             </Button>
@@ -141,7 +150,7 @@ const ProductCard = ({
                 <span className="text-sm text-muted-foreground line-through">${originalPrice}</span>
               )}
             </div>
-            <Button size="sm" className="rounded-full bg-primary hover:bg-primary/90">
+            <Button size="sm" className="rounded-full bg-primary hover:bg-primary/90" onClick={handleAddToCart}>
               Add to Cart
             </Button>
           </div>

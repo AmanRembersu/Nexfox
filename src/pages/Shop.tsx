@@ -79,6 +79,7 @@ const Shop = () => {
               {filteredProducts.map((product, index) => (
                 <ProductCard
                   key={product.id}
+                  id={product.id}
                   image={product.image}
                   title={product.title}
                   creator={product.creator}
