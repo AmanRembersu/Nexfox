@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Search, Menu, X, ShoppingBag, Heart } from "lucide-react";
+import { Search, Menu, X, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import CartButton from "@/components/shop/CartButton";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -69,11 +70,7 @@ const Header = () => {
             <Button variant="ghost" size="icon" className="hidden sm:flex">
               <Heart className="w-5 h-5" />
             </Button>
-            <Link to="/shop">
-              <Button variant="ghost" size="icon">
-                <ShoppingBag className="w-5 h-5" />
-              </Button>
-            </Link>
+            <CartButton />
             <Button 
               variant="ghost" 
               size="icon" 
