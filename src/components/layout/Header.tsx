@@ -21,7 +21,7 @@ const Header = () => {
             <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center">
               <span className="text-primary-foreground font-display font-bold text-lg">P</span>
             </div>
-            <span className="font-display text-xl font-semibold hidden sm:block">Pincraft</span>
+            <span className="font-display text-xl font-semibold hidden sm:block">Pinporn</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -37,12 +37,6 @@ const Header = () => {
               className={`text-sm font-medium transition-colors ${isActive('/shop') ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
             >
               Shop
-            </Link>
-            <Link 
-              to="/collections" 
-              className={`text-sm font-medium transition-colors ${isActive('/collections') ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
-            >
-              Collections
             </Link>
           </nav>
 
@@ -112,13 +106,6 @@ const Header = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 Shop
-              </Link>
-              <Link 
-                to="/collections" 
-                className={`py-2 text-sm font-medium ${isActive('/collections') ? 'text-primary' : 'text-muted-foreground'}`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Collections
               </Link>
             </div>
           </nav>
