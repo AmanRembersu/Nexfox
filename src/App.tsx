@@ -7,7 +7,6 @@ import { CartProvider } from "@/contexts/CartContext";
 import CartSidebar from "@/components/shop/CartSidebar";
 import Index from "./pages/Index";
 import Shop from "./pages/Shop";
-import Collections from "./pages/Collections";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,7 +22,6 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/shop" element={<Shop />} />
-            <Route path="/collections" element={<Collections />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

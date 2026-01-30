@@ -57,13 +57,22 @@ const CartSidebar = () => {
       return;
     }
 
-    // Note: In production, you'd create an order on the backend
-    // This is a demo using Razorpay's test mode
+    const razorpayKeyId = import.meta.env.VITE_RAZORPAY_KEY_ID || "";
+    
+    if (!razorpayKeyId) {
+      toast({
+        title: "Configuration Error",
+        description: "Razorpay is not configured. Please contact support.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     const options = {
-      key: "rzp_test_YOUR_KEY_HERE", // Replace with your Razorpay test key
+      key: razorpayKeyId,
       amount: Math.round(totalPrice * 100), // Amount in paise
       currency: "INR",
-      name: "Pincraft",
+      name: "Pinporn",
       description: `Purchase of ${totalItems} digital item(s)`,
       image: "/favicon.ico",
       handler: function (response: any) {

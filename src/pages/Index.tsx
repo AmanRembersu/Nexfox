@@ -126,7 +126,7 @@ const Index = () => {
               <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                 <span className="text-primary-foreground font-display font-bold">P</span>
               </div>
-              <span className="font-display text-lg font-semibold">Pincraft</span>
+              <span className="font-display text-lg font-semibold">Pinporn</span>
             </div>
             <div className="flex gap-8 text-sm text-muted-foreground">
               <a href="#" className="hover:text-foreground transition-colors">About</a>
@@ -135,7 +135,7 @@ const Index = () => {
               <a href="#" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">
-              © 2025 Pincraft. All rights reserved.
+              © 2025 Pinporn. All rights reserved.
             </p>
           </div>
         </div>
