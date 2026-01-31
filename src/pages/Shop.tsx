@@ -5,13 +5,14 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/layout/Header";
 import ProductCard from "@/components/shop/ProductCard";
 import CategoryFilter from "@/components/shop/CategoryFilter";
-import { shopProducts } from "@/data/mockData";
+import { useProducts } from "@/contexts/ProductContext";
 
 const Shop = () => {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const { products } = useProducts();
 
-  const filteredProducts = shopProducts.filter((product) => {
+  const filteredProducts = products.filter((product) => {
     const matchesCategory = activeCategory === "all" || product.type === activeCategory;
     const matchesSearch = product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           product.creator.toLowerCase().includes(searchQuery.toLowerCase());

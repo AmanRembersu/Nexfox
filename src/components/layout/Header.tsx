@@ -21,7 +21,7 @@ const Header = () => {
             <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center">
               <span className="text-primary-foreground font-display font-bold text-lg">P</span>
             </div>
-            <span className="font-display text-xl font-semibold hidden sm:block">Pinporn</span>
+            <span className="font-display text-xl font-semibold hidden sm:block">Pincraft</span>
           </Link>
 
           {/* Desktop Navigation */}
