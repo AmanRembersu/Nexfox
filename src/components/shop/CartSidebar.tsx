@@ -1,15 +1,36 @@
 import { X, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { useCart } from "@/contexts/CartContext";
+import { useCart, CartItem } from "@/contexts/CartContext";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "@/hooks/use-toast";
+import { useProducts } from "@/contexts/ProductContext";
 
 declare global {
   interface Window {
     Razorpay: any;
   }
 }
+
+const downloadFile = async (url: string, filename: string) => {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("File not found");
+    const blob = await response.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(blobUrl);
+    return true;
+  } catch (error) {
+    console.error("Download failed:", error);
+    return false;
+  }
+};
 
 const CartSidebar = () => {
   const {
@@ -22,6 +43,7 @@ const CartSidebar = () => {
     isCartOpen,
     setIsCartOpen,
   } = useCart();
+  const { getProduct } = useProducts();
 
   const loadRazorpayScript = (): Promise<boolean> => {
     return new Promise((resolve) => {
@@ -35,6 +57,36 @@ const CartSidebar = () => {
       script.onerror = () => resolve(false);
       document.body.appendChild(script);
     });
+  };
+
+  const downloadPurchasedItems = async (purchasedItems: CartItem[]) => {
+    toast({
+      title: "Downloading your purchases...",
+      description: `Starting download of ${purchasedItems.length} item(s).`,
+    });
+
+    let successCount = 0;
+    for (const item of purchasedItems) {
+      const product = getProduct(item.id);
+      if (product?.fileUrl) {
+        const filename = product.fileUrl.split("/").pop() || `${item.title}.file`;
+        const success = await downloadFile(product.fileUrl, filename);
+        if (success) successCount++;
+      }
+    }
+
+    if (successCount > 0) {
+      toast({
+        title: "Downloads Complete!",
+        description: `Successfully downloaded ${successCount} item(s).`,
+      });
+    } else {
+      toast({
+        title: "Download Notice",
+        description: "Some files may not be available. Please contact support.",
+        variant: "destructive",
+      });
+    }
   };
 
   const handleCheckout = async () => {
@@ -68,20 +120,28 @@ const CartSidebar = () => {
       return;
     }
 
+    // Store items to download after payment
+    const itemsToDownload = [...items];
+
     const options = {
       key: razorpayKeyId,
       amount: Math.round(totalPrice * 100), // Amount in paise
       currency: "INR",
-      name: "Pinporn",
+      name: "Pincraft",
       description: `Purchase of ${totalItems} digital item(s)`,
       image: "/favicon.ico",
-      handler: function (response: any) {
+      handler: async function (response: any) {
         toast({
           title: "Payment Successful!",
           description: `Payment ID: ${response.razorpay_payment_id}`,
         });
+        
+        // Clear cart first
         clearCart();
         setIsCartOpen(false);
+        
+        // Then download purchased items
+        await downloadPurchasedItems(itemsToDownload);
       },
       prefill: {
         name: "",
@@ -220,7 +280,7 @@ const CartSidebar = () => {
               </Button>
 
               <p className="text-xs text-center text-muted-foreground">
-                Secure payment powered by Razorpay
+                Secure payment powered by Razorpay • Files download after payment
               </p>
             </div>
           </>
