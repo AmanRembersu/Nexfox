@@ -1,4 +1,4 @@
-import { FileText, Image, Headphones, BookOpen, Grid3X3 } from "lucide-react";
+import { Monitor, Smartphone, MonitorSpeaker, Columns2, Grid3X3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface CategoryFilterProps {
@@ -8,10 +8,10 @@ interface CategoryFilterProps {
 
 const categories = [
   { id: "all", label: "All", icon: Grid3X3 },
-  { id: "image", label: "Images", icon: Image },
-  { id: "pdf", label: "PDFs", icon: FileText },
-  { id: "ebook", label: "E-Books", icon: BookOpen },
-  { id: "audiobook", label: "Audiobooks", icon: Headphones },
+  { id: "desktop", label: "Desktop 8K", icon: Monitor },
+  { id: "mobile", label: "Mobile", icon: Smartphone },
+  { id: "ultrawide", label: "Ultrawide", icon: MonitorSpeaker },
+  { id: "dual", label: "Dual Monitor", icon: Columns2 },
 ];
 
 const CategoryFilter = ({ activeCategory, onCategoryChange }: CategoryFilterProps) => {

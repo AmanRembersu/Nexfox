@@ -28,17 +28,17 @@ const Shop = () => {
         <div className="container">
           <div className="max-w-2xl mx-auto text-center animate-fade-up" style={{ opacity: 0 }}>
             <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
-              Digital <span className="text-primary">Shop</span>
+              Premium <span className="text-primary">8K Wallpapers</span>
             </h1>
             <p className="text-muted-foreground text-lg mb-8">
-              Premium digital products from talented creators worldwide. Images, eBooks, PDFs, and audiobooks.
+              Ultra high-resolution wallpapers for desktop, mobile, and ultrawide monitors. Instant download after purchase.
             </p>
             
             {/* Search */}
             <div className="relative max-w-md mx-auto">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input 
-                placeholder="Search products..." 
+                placeholder="Search wallpapers..." 
                 className="pl-12 pr-4 py-6 rounded-full bg-card border-border text-base"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -89,6 +89,7 @@ const Shop = () => {
                   type={product.type}
                   rating={product.rating}
                   reviews={product.reviews}
+                  resolution={product.resolution}
                   delay={index * 100}
                 />
               ))}
@@ -116,10 +117,10 @@ const Shop = () => {
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { value: "50K+", label: "Digital Products" },
-              { value: "12K+", label: "Happy Customers" },
-              { value: "2K+", label: "Creators" },
-              { value: "99%", label: "Satisfaction Rate" },
+              { value: "10K+", label: "8K Wallpapers" },
+              { value: "25K+", label: "Downloads" },
+              { value: "500+", label: "Photographers" },
+              { value: "4.9★", label: "Average Rating" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="font-display text-3xl md:text-4xl font-bold text-primary mb-2">
@@ -138,9 +139,9 @@ const Shop = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold">P</span>
+                <span className="text-primary-foreground font-display font-bold">W</span>
               </div>
-              <span className="font-display text-lg font-semibold">Pincraft</span>
+              <span className="font-display text-lg font-semibold">WallCraft</span>
             </div>
             <div className="flex gap-8 text-sm text-muted-foreground">
               <a href="#" className="hover:text-foreground transition-colors">About</a>
@@ -149,7 +150,7 @@ const Shop = () => {
               <a href="#" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">
-              © 2025 Pincraft. All rights reserved.
+              © 2025 WallCraft. All rights reserved.
             </p>
           </div>
         </div>
