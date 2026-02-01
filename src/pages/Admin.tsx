@@ -6,10 +6,10 @@ import {
   Trash2,
   LogOut,
   Package,
-  Image,
-  FileText,
-  Headphones,
-  BookOpen,
+  Monitor,
+  Smartphone,
+  MonitorSpeaker,
+  Columns2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -55,17 +55,17 @@ import { useProducts, Product } from "@/contexts/ProductContext";
 import { toast } from "@/hooks/use-toast";
 
 const typeIcons = {
-  image: Image,
-  pdf: FileText,
-  audiobook: Headphones,
-  ebook: BookOpen,
+  desktop: Monitor,
+  mobile: Smartphone,
+  ultrawide: MonitorSpeaker,
+  dual: Columns2,
 };
 
 const typeColors = {
-  image: "bg-blue-500/10 text-blue-500",
-  pdf: "bg-orange-500/10 text-orange-500",
-  audiobook: "bg-purple-500/10 text-purple-500",
-  ebook: "bg-green-500/10 text-green-500",
+  desktop: "bg-blue-500/10 text-blue-500",
+  mobile: "bg-green-500/10 text-green-500",
+  ultrawide: "bg-purple-500/10 text-purple-500",
+  dual: "bg-orange-500/10 text-orange-500",
 };
 
 interface ProductFormData {
@@ -73,12 +73,13 @@ interface ProductFormData {
   creator: string;
   price: string;
   originalPrice: string;
-  type: "image" | "pdf" | "audiobook" | "ebook";
+  type: "desktop" | "mobile" | "ultrawide" | "dual";
   image: string;
   fileUrl: string;
   description: string;
   rating: string;
   reviews: string;
+  resolution: string;
 }
 
 const initialFormData: ProductFormData = {
@@ -86,12 +87,13 @@ const initialFormData: ProductFormData = {
   creator: "",
   price: "",
   originalPrice: "",
-  type: "image",
+  type: "desktop",
   image: "",
   fileUrl: "",
   description: "",
   rating: "4.5",
   reviews: "0",
+  resolution: "7680x4320",
 };
 
 const Admin = () => {
@@ -136,6 +138,7 @@ const Admin = () => {
       description: product.description || "",
       rating: product.rating.toString(),
       reviews: product.reviews.toString(),
+      resolution: product.resolution || "7680x4320",
     });
     setIsDialogOpen(true);
   };
@@ -156,6 +159,7 @@ const Admin = () => {
       description: formData.description,
       rating: parseFloat(formData.rating),
       reviews: parseInt(formData.reviews),
+      resolution: formData.resolution,
     };
 
     if (editingProduct) {
@@ -187,10 +191,10 @@ const Admin = () => {
 
   const stats = {
     total: products.length,
-    images: products.filter((p) => p.type === "image").length,
-    pdfs: products.filter((p) => p.type === "pdf").length,
-    audiobooks: products.filter((p) => p.type === "audiobook").length,
-    ebooks: products.filter((p) => p.type === "ebook").length,
+    desktop: products.filter((p) => p.type === "desktop").length,
+    mobile: products.filter((p) => p.type === "mobile").length,
+    ultrawide: products.filter((p) => p.type === "ultrawide").length,
+    dual: products.filter((p) => p.type === "dual").length,
   };
 
   return (
@@ -201,15 +205,15 @@ const Admin = () => {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
               <span className="text-primary-foreground font-display font-bold text-lg">
-                P
+                W
               </span>
             </div>
             <div>
               <h1 className="font-display text-xl font-semibold">
-                Pincraft Admin
+                WallCraft Admin
               </h1>
               <p className="text-sm text-muted-foreground">
-                Manage your products
+                Manage your wallpapers
               </p>
             </div>
           </div>
@@ -244,52 +248,52 @@ const Admin = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Images
+                Desktop 8K
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2">
-                <Image className="w-5 h-5 text-blue-500" />
-                <span className="text-2xl font-bold">{stats.images}</span>
+                <Monitor className="w-5 h-5 text-primary" />
+                <span className="text-2xl font-bold">{stats.desktop}</span>
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                PDFs
+                Mobile
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-orange-500" />
-                <span className="text-2xl font-bold">{stats.pdfs}</span>
+                <Smartphone className="w-5 h-5 text-primary" />
+                <span className="text-2xl font-bold">{stats.mobile}</span>
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Audiobooks
+                Ultrawide
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2">
-                <Headphones className="w-5 h-5 text-purple-500" />
-                <span className="text-2xl font-bold">{stats.audiobooks}</span>
+                <MonitorSpeaker className="w-5 h-5 text-primary" />
+                <span className="text-2xl font-bold">{stats.ultrawide}</span>
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                eBooks
+                Dual Monitor
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-green-500" />
-                <span className="text-2xl font-bold">{stats.ebooks}</span>
+                <Columns2 className="w-5 h-5 text-primary" />
+                <span className="text-2xl font-bold">{stats.dual}</span>
               </div>
             </CardContent>
           </Card>
@@ -348,10 +352,10 @@ const Admin = () => {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="image">Image</SelectItem>
-                          <SelectItem value="pdf">PDF</SelectItem>
-                          <SelectItem value="audiobook">Audiobook</SelectItem>
-                          <SelectItem value="ebook">eBook</SelectItem>
+                          <SelectItem value="desktop">Desktop 8K</SelectItem>
+                          <SelectItem value="mobile">Mobile</SelectItem>
+                          <SelectItem value="ultrawide">Ultrawide</SelectItem>
+                          <SelectItem value="dual">Dual Monitor</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>

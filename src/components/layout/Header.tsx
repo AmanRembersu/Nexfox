@@ -19,9 +19,9 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-display font-bold text-lg">P</span>
+              <span className="text-primary-foreground font-display font-bold text-lg">W</span>
             </div>
-            <span className="font-display text-xl font-semibold hidden sm:block">Pincraft</span>
+            <span className="font-display text-xl font-semibold hidden sm:block">WallCraft</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -30,7 +30,7 @@ const Header = () => {
               to="/" 
               className={`text-sm font-medium transition-colors ${isActive('/') ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
             >
-              Discover
+              Gallery
             </Link>
             <Link 
               to="/shop" 
@@ -45,7 +45,7 @@ const Header = () => {
             <div className="relative w-full">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input 
-                placeholder="Search for inspiration..." 
+                placeholder="Search wallpapers..." 
                 className="pl-10 bg-secondary border-0 rounded-full"
               />
             </div>
@@ -82,7 +82,7 @@ const Header = () => {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input 
-                placeholder="Search for inspiration..." 
+                placeholder="Search wallpapers..." 
                 className="pl-10 bg-secondary border-0 rounded-full"
               />
             </div>
@@ -98,7 +98,7 @@ const Header = () => {
                 className={`py-2 text-sm font-medium ${isActive('/') ? 'text-primary' : 'text-muted-foreground'}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Discover
+                Gallery
               </Link>
               <Link 
                 to="/shop" 

@@ -27,24 +27,23 @@ const Index = () => {
           <div className="max-w-3xl mx-auto text-center animate-fade-up" style={{ opacity: 0 }}>
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary text-sm font-medium mb-6">
               <Sparkles className="w-4 h-4" />
-              Discover Premium Digital Content
+              Premium 8K Resolution
             </div>
             <h1 className="font-display text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Find Your Next
-              <span className="text-primary"> Creative</span> Inspiration
+              Stunning <span className="text-primary">8K Wallpapers</span> for Your Screens
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Explore millions of curated images, purchase premium digital products, and find the perfect assets for your next project.
+              Transform your desktop and mobile with ultra high-resolution wallpapers. Curated collections from world-class photographers.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link to="/shop">
                 <Button className="btn-primary px-8 py-6 text-base gap-2">
-                  Browse Shop
+                  Browse Wallpapers
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Button variant="outline" className="px-8 py-6 text-base rounded-full">
-                Start Creating
+                View Gallery
               </Button>
             </div>
           </div>
@@ -55,7 +54,7 @@ const Index = () => {
       <section className="py-6 border-y border-border bg-card/50">
         <div className="container">
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide justify-center flex-wrap">
-            {["All", "Nature", "Architecture", "Abstract", "Portrait", "Travel", "Food", "Fashion"].map((cat) => (
+            {["All", "Nature", "Space", "Abstract", "Minimal", "City", "Ocean", "Mountains"].map((cat) => (
               <Button
                 key={cat}
                 variant={cat === "All" ? "default" : "secondary"}
@@ -106,10 +105,10 @@ const Index = () => {
         <div className="container">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-              Ready to Sell Your Creations?
+              Sell Your 8K Wallpapers
             </h2>
             <p className="text-primary-foreground/80 mb-8">
-              Join thousands of creators selling digital products on Pincraft. Easy setup, instant payments.
+              Join talented photographers selling premium wallpapers on WallCraft. Easy setup, instant payments.
             </p>
             <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-8 py-6 text-base">
               Start Selling Today
@@ -124,9 +123,9 @@ const Index = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold">P</span>
+                <span className="text-primary-foreground font-display font-bold">W</span>
               </div>
-              <span className="font-display text-lg font-semibold">Pincraft</span>
+              <span className="font-display text-lg font-semibold">WallCraft</span>
             </div>
             <div className="flex gap-8 text-sm text-muted-foreground">
               <a href="#" className="hover:text-foreground transition-colors">About</a>
@@ -135,7 +134,7 @@ const Index = () => {
               <a href="#" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">
-              © 2025 Pincraft. All rights reserved.
+              © 2025 WallCraft. All rights reserved.
             </p>
           </div>
         </div>

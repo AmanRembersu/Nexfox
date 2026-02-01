@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Heart, ShoppingCart, Eye, FileText, Image, Headphones, BookOpen } from "lucide-react";
+import { Heart, ShoppingCart, Eye, Monitor, Smartphone, MonitorSpeaker, Columns2 } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
-type ProductType = "image" | "pdf" | "audiobook" | "ebook";
+type ProductType = "desktop" | "mobile" | "ultrawide" | "dual";
 
 interface ProductCardProps {
   id: number;
@@ -16,21 +16,22 @@ interface ProductCardProps {
   type: ProductType;
   rating?: number;
   reviews?: number;
+  resolution?: string;
   delay?: number;
 }
 
 const typeIcons: Record<ProductType, React.ReactNode> = {
-  image: <Image className="w-3.5 h-3.5" />,
-  pdf: <FileText className="w-3.5 h-3.5" />,
-  audiobook: <Headphones className="w-3.5 h-3.5" />,
-  ebook: <BookOpen className="w-3.5 h-3.5" />,
+  desktop: <Monitor className="w-3.5 h-3.5" />,
+  mobile: <Smartphone className="w-3.5 h-3.5" />,
+  ultrawide: <MonitorSpeaker className="w-3.5 h-3.5" />,
+  dual: <Columns2 className="w-3.5 h-3.5" />,
 };
 
 const typeLabels: Record<ProductType, string> = {
-  image: "Digital Image",
-  pdf: "PDF Document",
-  audiobook: "Audiobook",
-  ebook: "E-Book",
+  desktop: "8K Desktop",
+  mobile: "Mobile",
+  ultrawide: "Ultrawide",
+  dual: "Dual Monitor",
 };
 
 const ProductCard = ({ 
@@ -43,6 +44,7 @@ const ProductCard = ({
   type, 
   rating = 4.5, 
   reviews = 0,
+  resolution,
   delay = 0 
 }: ProductCardProps) => {
   const [isLiked, setIsLiked] = useState(false);

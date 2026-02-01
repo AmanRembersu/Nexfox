@@ -7,7 +7,7 @@ export interface CartItem {
   title: string;
   creator: string;
   price: number;
-  type: "image" | "pdf" | "audiobook" | "ebook";
+  type: "desktop" | "mobile" | "ultrawide" | "dual";
   quantity: number;
 }
 
