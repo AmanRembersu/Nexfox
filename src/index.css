@@ -6,52 +6,52 @@
 
 @layer base {
   :root {
-    --background: 20 10% 8%;
-    --foreground: 30 10% 92%;
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
 
-    --card: 20 10% 12%;
-    --card-foreground: 30 10% 92%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 20 10% 10%;
-    --popover-foreground: 30 10% 92%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 25 95% 55%;
-    --primary-foreground: 20 10% 5%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
 
-    --secondary: 20 10% 18%;
-    --secondary-foreground: 30 10% 85%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 20 8% 20%;
-    --muted-foreground: 30 8% 55%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
 
-    --accent: 30 90% 50%;
-    --accent-foreground: 20 10% 5%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 30 10% 92%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 20 10% 20%;
-    --input: 20 10% 18%;
-    --ring: 25 95% 55%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
 
-    --radius: 1rem;
+    --radius: 0.5rem;
 
     /* Custom tokens */
-    --terracotta: 25 95% 55%;
-    --coral: 20 90% 60%;
-    --sand: 30 15% 25%;
-    --cream: 30 10% 15%;
-    --charcoal: 20 10% 6%;
-    --sage: 150 15% 40%;
+    --terracotta: 0 0% 98%;
+    --coral: 0 0% 90%;
+    --sand: 0 0% 14.9%;
+    --cream: 0 0% 9%;
+    --charcoal: 0 0% 3.9%;
+    --sage: 0 0% 63.9%;
     
     /* Gradients */
-    --gradient-warm: linear-gradient(135deg, hsl(25 95% 55%) 0%, hsl(30 90% 50%) 100%);
-    --gradient-soft: linear-gradient(180deg, hsl(20 10% 8%) 0%, hsl(20 10% 12%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(0 0% 98%) 0%, hsl(0 0% 85%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(0 0% 3.9%) 0%, hsl(0 0% 7%) 100%);
     
     /* Shadows */
-    --shadow-soft: 0 4px 20px -2px hsl(0 0% 0% / 0.4);
-    --shadow-elevated: 0 12px 40px -8px hsl(0 0% 0% / 0.6);
-    --shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.3);
+    --shadow-soft: 0 4px 20px -2px hsl(0 0% 0% / 0.5);
+    --shadow-elevated: 0 12px 40px -8px hsl(0 0% 0% / 0.7);
+    --shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.4);
   }
 }
 
