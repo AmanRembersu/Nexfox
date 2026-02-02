@@ -6,10 +6,12 @@ import {
   Trash2,
   LogOut,
   Package,
-  Monitor,
-  Smartphone,
-  MonitorSpeaker,
-  Columns2,
+  Layout,
+  Briefcase,
+  ShoppingBag,
+  LayoutDashboard,
+  FileText,
+  Rocket,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -50,36 +52,44 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useAdmin } from "@/contexts/AdminContext";
-import { useProducts, Product } from "@/contexts/ProductContext";
+import { useProducts, Product, TemplateCategory, TechStack } from "@/contexts/ProductContext";
 import { toast } from "@/hooks/use-toast";
 
-const typeIcons = {
-  desktop: Monitor,
-  mobile: Smartphone,
-  ultrawide: MonitorSpeaker,
-  dual: Columns2,
+const categoryIcons = {
+  landing: Rocket,
+  portfolio: Briefcase,
+  ecommerce: ShoppingBag,
+  dashboard: LayoutDashboard,
+  blog: FileText,
+  saas: Layout,
 };
 
-const typeColors = {
-  desktop: "bg-blue-500/10 text-blue-500",
-  mobile: "bg-green-500/10 text-green-500",
-  ultrawide: "bg-purple-500/10 text-purple-500",
-  dual: "bg-orange-500/10 text-orange-500",
+const categoryColors = {
+  landing: "bg-purple-500/10 text-purple-500",
+  portfolio: "bg-blue-500/10 text-blue-500",
+  ecommerce: "bg-green-500/10 text-green-500",
+  dashboard: "bg-orange-500/10 text-orange-500",
+  blog: "bg-pink-500/10 text-pink-500",
+  saas: "bg-cyan-500/10 text-cyan-500",
 };
+
+const techStackOptions: TechStack[] = ["react", "vue", "nextjs", "html", "tailwind", "typescript"];
 
 interface ProductFormData {
   title: string;
   creator: string;
   price: string;
   originalPrice: string;
-  type: "desktop" | "mobile" | "ultrawide" | "dual";
+  category: TemplateCategory;
+  techStack: TechStack[];
   image: string;
   fileUrl: string;
+  previewUrl: string;
   description: string;
   rating: string;
   reviews: string;
-  resolution: string;
 }
 
 const initialFormData: ProductFormData = {
@@ -87,13 +97,14 @@ const initialFormData: ProductFormData = {
   creator: "",
   price: "",
   originalPrice: "",
-  type: "desktop",
+  category: "landing",
+  techStack: ["react", "tailwind"],
   image: "",
   fileUrl: "",
+  previewUrl: "",
   description: "",
   rating: "4.5",
   reviews: "0",
-  resolution: "7680x4320",
 };
 
 const Admin = () => {
@@ -132,15 +143,25 @@ const Admin = () => {
       creator: product.creator,
       price: product.price.toString(),
       originalPrice: product.originalPrice?.toString() || "",
-      type: product.type,
+      category: product.category,
+      techStack: product.techStack,
       image: product.image,
       fileUrl: product.fileUrl,
+      previewUrl: product.previewUrl,
       description: product.description || "",
       rating: product.rating.toString(),
       reviews: product.reviews.toString(),
-      resolution: product.resolution || "7680x4320",
     });
     setIsDialogOpen(true);
+  };
+
+  const handleTechStackChange = (tech: TechStack, checked: boolean) => {
+    setFormData((prev) => ({
+      ...prev,
+      techStack: checked
+        ? [...prev.techStack, tech]
+        : prev.techStack.filter((t) => t !== tech),
+    }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -153,25 +174,26 @@ const Admin = () => {
       originalPrice: formData.originalPrice
         ? parseFloat(formData.originalPrice)
         : undefined,
-      type: formData.type,
+      category: formData.category,
+      techStack: formData.techStack,
       image: formData.image,
       fileUrl: formData.fileUrl,
+      previewUrl: formData.previewUrl,
       description: formData.description,
       rating: parseFloat(formData.rating),
       reviews: parseInt(formData.reviews),
-      resolution: formData.resolution,
     };
 
     if (editingProduct) {
       updateProduct(editingProduct.id, productData);
       toast({
-        title: "Product Updated",
+        title: "Template Updated",
         description: `${formData.title} has been updated successfully.`,
       });
     } else {
       addProduct(productData);
       toast({
-        title: "Product Added",
+        title: "Template Added",
         description: `${formData.title} has been added to the shop.`,
       });
     }
@@ -184,17 +206,17 @@ const Admin = () => {
   const handleDelete = (product: Product) => {
     deleteProduct(product.id);
     toast({
-      title: "Product Deleted",
+      title: "Template Deleted",
       description: `${product.title} has been removed from the shop.`,
     });
   };
 
   const stats = {
     total: products.length,
-    desktop: products.filter((p) => p.type === "desktop").length,
-    mobile: products.filter((p) => p.type === "mobile").length,
-    ultrawide: products.filter((p) => p.type === "ultrawide").length,
-    dual: products.filter((p) => p.type === "dual").length,
+    landing: products.filter((p) => p.category === "landing").length,
+    portfolio: products.filter((p) => p.category === "portfolio").length,
+    ecommerce: products.filter((p) => p.category === "ecommerce").length,
+    dashboard: products.filter((p) => p.category === "dashboard").length,
   };
 
   return (
@@ -205,15 +227,15 @@ const Admin = () => {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
               <span className="text-primary-foreground font-display font-bold text-lg">
-                W
+                C
               </span>
             </div>
             <div>
               <h1 className="font-display text-xl font-semibold">
-                WallCraft Admin
+                CodeCraft Admin
               </h1>
               <p className="text-sm text-muted-foreground">
-                Manage your wallpapers
+                Manage your templates
               </p>
             </div>
           </div>
@@ -235,7 +257,7 @@ const Admin = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Total Products
+                Total Templates
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -248,52 +270,52 @@ const Admin = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Desktop 8K
+                Landing Pages
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2">
-                <Monitor className="w-5 h-5 text-primary" />
-                <span className="text-2xl font-bold">{stats.desktop}</span>
+                <Rocket className="w-5 h-5 text-primary" />
+                <span className="text-2xl font-bold">{stats.landing}</span>
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Mobile
+                Portfolios
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2">
-                <Smartphone className="w-5 h-5 text-primary" />
-                <span className="text-2xl font-bold">{stats.mobile}</span>
+                <Briefcase className="w-5 h-5 text-primary" />
+                <span className="text-2xl font-bold">{stats.portfolio}</span>
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Ultrawide
+                E-commerce
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2">
-                <MonitorSpeaker className="w-5 h-5 text-primary" />
-                <span className="text-2xl font-bold">{stats.ultrawide}</span>
+                <ShoppingBag className="w-5 h-5 text-primary" />
+                <span className="text-2xl font-bold">{stats.ecommerce}</span>
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Dual Monitor
+                Dashboards
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2">
-                <Columns2 className="w-5 h-5 text-primary" />
-                <span className="text-2xl font-bold">{stats.dual}</span>
+                <LayoutDashboard className="w-5 h-5 text-primary" />
+                <span className="text-2xl font-bold">{stats.dashboard}</span>
               </div>
             </CardContent>
           </Card>
@@ -302,18 +324,18 @@ const Admin = () => {
         {/* Products Table */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Products</CardTitle>
+            <CardTitle>Templates</CardTitle>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
                 <Button onClick={openAddDialog}>
                   <Plus className="w-4 h-4 mr-2" />
-                  Add Product
+                  Add Template
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>
-                    {editingProduct ? "Edit Product" : "Add New Product"}
+                    {editingProduct ? "Edit Template" : "Add New Template"}
                   </DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -326,6 +348,7 @@ const Admin = () => {
                         onChange={(e) =>
                           setFormData({ ...formData, title: e.target.value })
                         }
+                        placeholder="SaaS Dashboard Pro"
                         required
                       />
                     </div>
@@ -337,27 +360,52 @@ const Admin = () => {
                         onChange={(e) =>
                           setFormData({ ...formData, creator: e.target.value })
                         }
+                        placeholder="Your name or studio"
                         required
                       />
                     </div>
                     <div>
-                      <Label htmlFor="type">Type</Label>
+                      <Label htmlFor="category">Category</Label>
                       <Select
-                        value={formData.type}
-                        onValueChange={(value: any) =>
-                          setFormData({ ...formData, type: value })
+                        value={formData.category}
+                        onValueChange={(value: TemplateCategory) =>
+                          setFormData({ ...formData, category: value })
                         }
                       >
                         <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="desktop">Desktop 8K</SelectItem>
-                          <SelectItem value="mobile">Mobile</SelectItem>
-                          <SelectItem value="ultrawide">Ultrawide</SelectItem>
-                          <SelectItem value="dual">Dual Monitor</SelectItem>
+                          <SelectItem value="landing">Landing Page</SelectItem>
+                          <SelectItem value="portfolio">Portfolio</SelectItem>
+                          <SelectItem value="ecommerce">E-commerce</SelectItem>
+                          <SelectItem value="dashboard">Dashboard</SelectItem>
+                          <SelectItem value="blog">Blog</SelectItem>
+                          <SelectItem value="saas">SaaS</SelectItem>
                         </SelectContent>
                       </Select>
+                    </div>
+                    <div className="col-span-2">
+                      <Label>Tech Stack</Label>
+                      <div className="flex flex-wrap gap-3 mt-2">
+                        {techStackOptions.map((tech) => (
+                          <div key={tech} className="flex items-center space-x-2">
+                            <Checkbox
+                              id={tech}
+                              checked={formData.techStack.includes(tech)}
+                              onCheckedChange={(checked) =>
+                                handleTechStackChange(tech, checked as boolean)
+                              }
+                            />
+                            <label
+                              htmlFor={tech}
+                              className="text-sm font-medium capitalize cursor-pointer"
+                            >
+                              {tech}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                     <div>
                       <Label htmlFor="price">Price ($)</Label>
@@ -369,6 +417,7 @@ const Admin = () => {
                         onChange={(e) =>
                           setFormData({ ...formData, price: e.target.value })
                         }
+                        placeholder="49.99"
                         required
                       />
                     </div>
@@ -387,23 +436,39 @@ const Admin = () => {
                             originalPrice: e.target.value,
                           })
                         }
+                        placeholder="99.99"
                       />
                     </div>
                     <div className="col-span-2">
-                      <Label htmlFor="image">Image URL</Label>
+                      <Label htmlFor="image">Preview Image URL</Label>
                       <Input
                         id="image"
                         value={formData.image}
                         onChange={(e) =>
                           setFormData({ ...formData, image: e.target.value })
                         }
-                        placeholder="https://... or /images/product.jpg"
+                        placeholder="https://... or /images/template-preview.jpg"
                         required
                       />
                     </div>
                     <div className="col-span-2">
+                      <Label htmlFor="previewUrl">Live Preview URL</Label>
+                      <Input
+                        id="previewUrl"
+                        value={formData.previewUrl}
+                        onChange={(e) =>
+                          setFormData({ ...formData, previewUrl: e.target.value })
+                        }
+                        placeholder="https://demo.example.com/template"
+                        required
+                      />
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Link to live demo where users can preview the template
+                      </p>
+                    </div>
+                    <div className="col-span-2">
                       <Label htmlFor="fileUrl">
-                        Download File URL (from public folder)
+                        Source Code ZIP URL (from public folder)
                       </Label>
                       <Input
                         id="fileUrl"
@@ -411,12 +476,12 @@ const Admin = () => {
                         onChange={(e) =>
                           setFormData({ ...formData, fileUrl: e.target.value })
                         }
-                        placeholder="/downloads/my-product.pdf"
+                        placeholder="/downloads/template-source.zip"
                         required
                       />
                       <p className="text-xs text-muted-foreground mt-1">
-                        Place files in public/downloads/ folder and reference
-                        them as /downloads/filename.ext
+                        Place ZIP files in public/downloads/ folder and reference
+                        them as /downloads/filename.zip
                       </p>
                     </div>
                     <div>
@@ -457,6 +522,7 @@ const Admin = () => {
                             description: e.target.value,
                           })
                         }
+                        placeholder="Describe the template features, what's included, etc."
                         rows={3}
                       />
                     </div>
@@ -470,7 +536,7 @@ const Admin = () => {
                       Cancel
                     </Button>
                     <Button type="submit">
-                      {editingProduct ? "Update Product" : "Add Product"}
+                      {editingProduct ? "Update Template" : "Add Template"}
                     </Button>
                   </div>
                 </form>
@@ -481,8 +547,9 @@ const Admin = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Product</TableHead>
-                  <TableHead>Type</TableHead>
+                  <TableHead>Template</TableHead>
+                  <TableHead>Category</TableHead>
+                  <TableHead>Tech Stack</TableHead>
                   <TableHead>Price</TableHead>
                   <TableHead>Rating</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
@@ -490,7 +557,7 @@ const Admin = () => {
               </TableHeader>
               <TableBody>
                 {products.map((product) => {
-                  const TypeIcon = typeIcons[product.type];
+                  const CategoryIcon = categoryIcons[product.category];
                   return (
                     <TableRow key={product.id}>
                       <TableCell>
@@ -513,11 +580,25 @@ const Admin = () => {
                       <TableCell>
                         <Badge
                           variant="secondary"
-                          className={typeColors[product.type]}
+                          className={categoryColors[product.category]}
                         >
-                          <TypeIcon className="w-3 h-3 mr-1" />
-                          {product.type}
+                          <CategoryIcon className="w-3 h-3 mr-1" />
+                          {product.category}
                         </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex gap-1 flex-wrap">
+                          {product.techStack.slice(0, 2).map((tech) => (
+                            <Badge key={tech} variant="outline" className="text-xs">
+                              {tech}
+                            </Badge>
+                          ))}
+                          {product.techStack.length > 2 && (
+                            <Badge variant="outline" className="text-xs">
+                              +{product.techStack.length - 2}
+                            </Badge>
+                          )}
+                        </div>
                       </TableCell>
                       <TableCell>
                         <div>
@@ -549,7 +630,7 @@ const Admin = () => {
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                               <AlertDialogHeader>
-                                <AlertDialogTitle>Delete Product</AlertDialogTitle>
+                                <AlertDialogTitle>Delete Template</AlertDialogTitle>
                                 <AlertDialogDescription>
                                   Are you sure you want to delete "{product.title}"?
                                   This action cannot be undone.

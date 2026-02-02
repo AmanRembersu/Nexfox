@@ -1,5 +1,8 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
+export type TemplateCategory = "landing" | "portfolio" | "ecommerce" | "dashboard" | "blog" | "saas";
+export type TechStack = "react" | "vue" | "nextjs" | "html" | "tailwind" | "typescript";
+
 export interface Product {
   id: number;
   image: string;
@@ -7,12 +10,14 @@ export interface Product {
   creator: string;
   price: number;
   originalPrice?: number;
-  type: "desktop" | "mobile" | "ultrawide" | "dual";
+  category: TemplateCategory;
+  techStack: TechStack[];
   rating: number;
   reviews: number;
   fileUrl: string;
+  previewUrl: string;
   description?: string;
-  resolution?: string;
+  features?: string[];
 }
 
 interface ProductContextType {
@@ -25,110 +30,126 @@ interface ProductContextType {
 
 const ProductContext = createContext<ProductContextType | undefined>(undefined);
 
-const STORAGE_KEY = "wallcraft_products";
+const STORAGE_KEY = "codecraft_products";
 
-// Default wallpaper products
+// Default template products
 const defaultProducts: Product[] = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=600",
-    title: "Mountain Sunrise - 8K Ultra HD",
-    creator: "Nature Collective",
-    price: 4.99,
-    originalPrice: 9.99,
-    type: "desktop",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600",
+    title: "SaaS Dashboard Pro - Admin Template",
+    creator: "CodeCraft Studio",
+    price: 49.99,
+    originalPrice: 99.99,
+    category: "dashboard",
+    techStack: ["react", "typescript", "tailwind"],
     rating: 4.8,
     reviews: 156,
-    resolution: "7680x4320",
-    fileUrl: "/downloads/mountain-sunrise-8k.zip",
+    previewUrl: "https://example.com/preview/saas-dashboard",
+    fileUrl: "/downloads/saas-dashboard-pro.zip",
+    features: ["Dark/Light Mode", "Charts & Analytics", "User Management"],
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600",
-    title: "Coastal Dreams - Mobile Pack",
-    creator: "Travel Vibes",
-    price: 2.99,
-    originalPrice: 5.99,
-    type: "mobile",
+    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600",
+    title: "Portfolio Starter - Developer Portfolio",
+    creator: "Dev Templates",
+    price: 29.99,
+    originalPrice: 59.99,
+    category: "portfolio",
+    techStack: ["react", "tailwind"],
     rating: 4.5,
     reviews: 234,
-    resolution: "2160x3840",
-    fileUrl: "/downloads/coastal-mobile-pack.zip",
+    previewUrl: "https://example.com/preview/portfolio-starter",
+    fileUrl: "/downloads/portfolio-starter.zip",
+    features: ["Responsive Design", "Project Showcase", "Contact Form"],
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600",
-    title: "Misty Forest - Ultrawide 8K",
-    creator: "Forest Tales",
-    price: 5.99,
-    type: "ultrawide",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600",
+    title: "E-Commerce Plus - Online Store Template",
+    creator: "ShopCraft",
+    price: 79.99,
+    category: "ecommerce",
+    techStack: ["nextjs", "typescript", "tailwind"],
     rating: 4.9,
     reviews: 89,
-    resolution: "7680x2160",
-    fileUrl: "/downloads/misty-forest-ultrawide.zip",
+    previewUrl: "https://example.com/preview/ecommerce-plus",
+    fileUrl: "/downloads/ecommerce-plus.zip",
+    features: ["Cart & Checkout", "Product Filters", "Payment Integration"],
   },
   {
     id: 4,
-    image: "https://images.unsplash.com/photo-1465056836041-7f43ac27dcb5?w=600",
-    title: "Alpine Peaks Collection - 10 Walls",
-    creator: "Alpine Studio",
-    price: 12.99,
-    originalPrice: 24.99,
-    type: "desktop",
+    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600",
+    title: "Blog starter - Clean Blog Template",
+    creator: "Content Studio",
+    price: 19.99,
+    originalPrice: 39.99,
+    category: "blog",
+    techStack: ["html", "tailwind"],
     rating: 4.7,
     reviews: 312,
-    resolution: "7680x4320",
-    fileUrl: "/downloads/alpine-collection.zip",
+    previewUrl: "https://example.com/preview/blog-starter",
+    fileUrl: "/downloads/blog-starter.zip",
+    features: ["SEO Optimized", "Newsletter Integration", "Categories"],
   },
   {
     id: 5,
-    image: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600",
-    title: "Galaxy & Stars - Dual Monitor Pack",
-    creator: "Space Art",
-    price: 7.99,
-    originalPrice: 14.99,
-    type: "dual",
+    image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600",
+    title: "Landing Pro - Conversion Focused",
+    creator: "Launch Templates",
+    price: 39.99,
+    originalPrice: 79.99,
+    category: "landing",
+    techStack: ["react", "tailwind"],
     rating: 4.6,
     reviews: 178,
-    resolution: "15360x4320",
-    fileUrl: "/downloads/galaxy-dual-monitor.zip",
+    previewUrl: "https://example.com/preview/landing-pro",
+    fileUrl: "/downloads/landing-pro.zip",
+    features: ["Hero Sections", "Testimonials", "CTA Components"],
   },
   {
     id: 6,
-    image: "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=600",
-    title: "Ocean Waves - Mobile 4K Pack",
-    creator: "Sea Lovers",
-    price: 2.99,
-    type: "mobile",
+    image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600",
+    title: "SaaS Starter - Product Landing",
+    creator: "StartupUI",
+    price: 59.99,
+    category: "saas",
+    techStack: ["nextjs", "typescript", "tailwind"],
     rating: 4.4,
     reviews: 167,
-    resolution: "2160x3840",
-    fileUrl: "/downloads/ocean-mobile.zip",
+    previewUrl: "https://example.com/preview/saas-starter",
+    fileUrl: "/downloads/saas-starter.zip",
+    features: ["Pricing Tables", "Feature Grid", "FAQ Section"],
   },
   {
     id: 7,
-    image: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600",
-    title: "Rolling Hills - 8K Desktop",
-    creator: "Countryside",
-    price: 3.99,
-    originalPrice: 7.99,
-    type: "desktop",
+    image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600",
+    title: "Agency Portfolio - Multi-page Template",
+    creator: "Creative Dev",
+    price: 44.99,
+    originalPrice: 89.99,
+    category: "portfolio",
+    techStack: ["vue", "tailwind"],
     rating: 4.8,
     reviews: 445,
-    resolution: "7680x4320",
-    fileUrl: "/downloads/rolling-hills-8k.zip",
+    previewUrl: "https://example.com/preview/agency-portfolio",
+    fileUrl: "/downloads/agency-portfolio.zip",
+    features: ["Team Section", "Case Studies", "Service Pages"],
   },
   {
     id: 8,
-    image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600",
-    title: "Earth from Space - Ultrawide",
-    creator: "NASA Collection",
-    price: 6.99,
-    type: "ultrawide",
+    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600",
+    title: "Admin Dashboard - Complete Solution",
+    creator: "DashMaster",
+    price: 89.99,
+    category: "dashboard",
+    techStack: ["react", "typescript", "tailwind"],
     rating: 4.9,
     reviews: 298,
-    resolution: "7680x2160",
-    fileUrl: "/downloads/earth-space-ultrawide.zip",
+    previewUrl: "https://example.com/preview/admin-dashboard",
+    fileUrl: "/downloads/admin-dashboard.zip",
+    features: ["100+ Components", "Data Tables", "Form Builders"],
   },
 ];
 
@@ -138,7 +159,20 @@ export const ProductProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
-      setProducts(JSON.parse(stored));
+      try {
+        const parsed = JSON.parse(stored);
+        // Validate if it's the new template format
+        if (parsed.length > 0 && parsed[0].category) {
+          setProducts(parsed);
+        } else {
+          // Reset to default if old wallpaper format
+          setProducts(defaultProducts);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultProducts));
+        }
+      } catch {
+        setProducts(defaultProducts);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultProducts));
+      }
     } else {
       setProducts(defaultProducts);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultProducts));

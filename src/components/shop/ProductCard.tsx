@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { Heart, ShoppingCart, Eye, Monitor, Smartphone, MonitorSpeaker, Columns2 } from "lucide-react";
+import { Heart, ShoppingCart, Eye, ExternalLink, Layout, Briefcase, ShoppingBag, LayoutDashboard, FileText, Rocket } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-
-type ProductType = "desktop" | "mobile" | "ultrawide" | "dual";
+import type { TemplateCategory, TechStack } from "@/contexts/ProductContext";
 
 interface ProductCardProps {
   id: number;
@@ -13,25 +12,40 @@ interface ProductCardProps {
   creator: string;
   price: number;
   originalPrice?: number;
-  type: ProductType;
+  category: TemplateCategory;
+  techStack: TechStack[];
   rating?: number;
   reviews?: number;
-  resolution?: string;
+  previewUrl: string;
+  fileUrl: string;
   delay?: number;
 }
 
-const typeIcons: Record<ProductType, React.ReactNode> = {
-  desktop: <Monitor className="w-3.5 h-3.5" />,
-  mobile: <Smartphone className="w-3.5 h-3.5" />,
-  ultrawide: <MonitorSpeaker className="w-3.5 h-3.5" />,
-  dual: <Columns2 className="w-3.5 h-3.5" />,
+const categoryIcons: Record<TemplateCategory, React.ReactNode> = {
+  landing: <Rocket className="w-3.5 h-3.5" />,
+  portfolio: <Briefcase className="w-3.5 h-3.5" />,
+  ecommerce: <ShoppingBag className="w-3.5 h-3.5" />,
+  dashboard: <LayoutDashboard className="w-3.5 h-3.5" />,
+  blog: <FileText className="w-3.5 h-3.5" />,
+  saas: <Layout className="w-3.5 h-3.5" />,
 };
 
-const typeLabels: Record<ProductType, string> = {
-  desktop: "8K Desktop",
-  mobile: "Mobile",
-  ultrawide: "Ultrawide",
-  dual: "Dual Monitor",
+const categoryLabels: Record<TemplateCategory, string> = {
+  landing: "Landing Page",
+  portfolio: "Portfolio",
+  ecommerce: "E-commerce",
+  dashboard: "Dashboard",
+  blog: "Blog",
+  saas: "SaaS",
+};
+
+const techColors: Record<TechStack, string> = {
+  react: "bg-blue-500/10 text-blue-500",
+  vue: "bg-green-500/10 text-green-500",
+  nextjs: "bg-foreground/10 text-foreground",
+  html: "bg-orange-500/10 text-orange-500",
+  tailwind: "bg-cyan-500/10 text-cyan-500",
+  typescript: "bg-blue-600/10 text-blue-600",
 };
 
 const ProductCard = ({ 
@@ -41,10 +55,12 @@ const ProductCard = ({
   creator, 
   price, 
   originalPrice, 
-  type, 
+  category, 
+  techStack,
   rating = 4.5, 
   reviews = 0,
-  resolution,
+  previewUrl,
+  fileUrl,
   delay = 0 
 }: ProductCardProps) => {
   const [isLiked, setIsLiked] = useState(false);
@@ -53,7 +69,12 @@ const ProductCard = ({
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
-    addToCart({ id, image, title, creator, price, type });
+    addToCart({ id, image, title, creator, price, category, fileUrl });
+  };
+
+  const handlePreview = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    window.open(previewUrl, "_blank");
   };
 
   const discount = originalPrice ? Math.round((1 - price / originalPrice) * 100) : 0;
@@ -65,7 +86,7 @@ const ProductCard = ({
     >
       <div className="bg-card rounded-2xl overflow-hidden shadow-card card-hover">
         {/* Image Container */}
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className="relative aspect-[16/10] overflow-hidden">
           {!imageLoaded && (
             <div className="absolute inset-0 bg-secondary animate-pulse" />
           )}
@@ -76,11 +97,11 @@ const ProductCard = ({
             onLoad={() => setImageLoaded(true)}
           />
 
-          {/* Type Badge */}
+          {/* Category Badge */}
           <div className="absolute top-3 left-3">
             <Badge variant="secondary" className="bg-card/90 backdrop-blur-sm gap-1.5">
-              {typeIcons[type]}
-              {typeLabels[type]}
+              {categoryIcons[category]}
+              {categoryLabels[category]}
             </Badge>
           </div>
 
@@ -96,14 +117,16 @@ const ProductCard = ({
             <Button 
               size="icon" 
               className="w-10 h-10 rounded-full bg-card hover:bg-card/90"
-              onClick={(e) => e.stopPropagation()}
+              onClick={handlePreview}
+              title="Live Preview"
             >
-              <Eye className="w-5 h-5 text-foreground" />
+              <ExternalLink className="w-5 h-5 text-foreground" />
             </Button>
             <Button 
               size="icon" 
               className="w-10 h-10 rounded-full bg-primary hover:bg-primary/90"
               onClick={handleAddToCart}
+              title="Add to Cart"
             >
               <ShoppingCart className="w-5 h-5" />
             </Button>
@@ -114,6 +137,7 @@ const ProductCard = ({
                 e.stopPropagation();
                 setIsLiked(!isLiked);
               }}
+              title="Add to Wishlist"
             >
               <Heart className={`w-5 h-5 ${isLiked ? 'fill-primary-foreground text-primary-foreground' : 'text-foreground'}`} />
             </Button>
@@ -122,6 +146,15 @@ const ProductCard = ({
 
         {/* Content */}
         <div className="p-4">
+          {/* Tech Stack Badges */}
+          <div className="flex gap-1.5 flex-wrap mb-2">
+            {techStack.slice(0, 3).map((tech) => (
+              <Badge key={tech} variant="secondary" className={`text-xs ${techColors[tech]}`}>
+                {tech}
+              </Badge>
+            ))}
+          </div>
+
           <h3 className="font-medium text-sm line-clamp-2 mb-1 group-hover:text-primary transition-colors">
             {title}
           </h3>

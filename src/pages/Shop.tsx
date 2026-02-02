@@ -5,18 +5,28 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/layout/Header";
 import ProductCard from "@/components/shop/ProductCard";
 import CategoryFilter from "@/components/shop/CategoryFilter";
+import TechStackFilter from "@/components/shop/TechStackFilter";
 import { useProducts } from "@/contexts/ProductContext";
 
 const Shop = () => {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [activeTechStack, setActiveTechStack] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const { products } = useProducts();
 
+  const handleTechChange = (tech: string) => {
+    setActiveTechStack((prev) =>
+      prev.includes(tech) ? prev.filter((t) => t !== tech) : [...prev, tech]
+    );
+  };
+
   const filteredProducts = products.filter((product) => {
-    const matchesCategory = activeCategory === "all" || product.type === activeCategory;
+    const matchesCategory = activeCategory === "all" || product.category === activeCategory;
+    const matchesTech = activeTechStack.length === 0 || 
+      activeTechStack.some((tech) => product.techStack.includes(tech as any));
     const matchesSearch = product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           product.creator.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesTech && matchesSearch;
   });
 
   return (
@@ -28,17 +38,17 @@ const Shop = () => {
         <div className="container">
           <div className="max-w-2xl mx-auto text-center animate-fade-up" style={{ opacity: 0 }}>
             <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
-              Premium <span className="text-primary">8K Wallpapers</span>
+              Premium <span className="text-primary">Website Templates</span>
             </h1>
             <p className="text-muted-foreground text-lg mb-8">
-              Ultra high-resolution wallpapers for desktop, mobile, and ultrawide monitors. Instant download after purchase.
+              Production-ready templates for React, Next.js, Vue & more. Download source code instantly after purchase.
             </p>
             
             {/* Search */}
             <div className="relative max-w-md mx-auto">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input 
-                placeholder="Search wallpapers..." 
+                placeholder="Search templates..." 
                 className="pl-12 pr-4 py-6 rounded-full bg-card border-border text-base"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -51,22 +61,28 @@ const Shop = () => {
       {/* Filters */}
       <section className="py-8 border-b border-border">
         <div className="container">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <CategoryFilter 
-              activeCategory={activeCategory} 
-              onCategoryChange={setActiveCategory} 
-            />
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <CategoryFilter 
+                activeCategory={activeCategory} 
+                onCategoryChange={setActiveCategory} 
+              />
+              <div className="flex items-center gap-2">
+                <Button variant="outline" className="rounded-full gap-2">
+                  <SlidersHorizontal className="w-4 h-4" />
+                  Filters
+                </Button>
+                <select className="px-4 py-2 rounded-full bg-secondary border-0 text-sm">
+                  <option>Newest</option>
+                  <option>Price: Low to High</option>
+                  <option>Price: High to Low</option>
+                  <option>Most Popular</option>
+                </select>
+              </div>
+            </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" className="rounded-full gap-2">
-                <SlidersHorizontal className="w-4 h-4" />
-                Filters
-              </Button>
-              <select className="px-4 py-2 rounded-full bg-secondary border-0 text-sm">
-                <option>Newest</option>
-                <option>Price: Low to High</option>
-                <option>Price: High to Low</option>
-                <option>Most Popular</option>
-              </select>
+              <span className="text-sm text-muted-foreground">Tech Stack:</span>
+              <TechStackFilter activeTech={activeTechStack} onTechChange={handleTechChange} />
             </div>
           </div>
         </div>
@@ -86,22 +102,25 @@ const Shop = () => {
                   creator={product.creator}
                   price={product.price}
                   originalPrice={product.originalPrice}
-                  type={product.type}
+                  category={product.category}
+                  techStack={product.techStack}
                   rating={product.rating}
                   reviews={product.reviews}
-                  resolution={product.resolution}
+                  previewUrl={product.previewUrl}
+                  fileUrl={product.fileUrl}
                   delay={index * 100}
                 />
               ))}
             </div>
           ) : (
             <div className="text-center py-16">
-              <p className="text-muted-foreground text-lg">No products found matching your criteria.</p>
+              <p className="text-muted-foreground text-lg">No templates found matching your criteria.</p>
               <Button 
                 variant="link" 
                 className="text-primary mt-2"
                 onClick={() => {
                   setActiveCategory("all");
+                  setActiveTechStack([]);
                   setSearchQuery("");
                 }}
               >
@@ -117,9 +136,9 @@ const Shop = () => {
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { value: "10K+", label: "8K Wallpapers" },
-              { value: "25K+", label: "Downloads" },
-              { value: "500+", label: "Photographers" },
+              { value: "500+", label: "Templates" },
+              { value: "15K+", label: "Downloads" },
+              { value: "200+", label: "Developers" },
               { value: "4.9★", label: "Average Rating" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
@@ -139,9 +158,9 @@ const Shop = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold">W</span>
+                <span className="text-primary-foreground font-display font-bold">C</span>
               </div>
-              <span className="font-display text-lg font-semibold">WallCraft</span>
+              <span className="font-display text-lg font-semibold">CodeCraft</span>
             </div>
             <div className="flex gap-8 text-sm text-muted-foreground">
               <a href="#" className="hover:text-foreground transition-colors">About</a>
@@ -150,7 +169,7 @@ const Shop = () => {
               <a href="#" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">
-              © 2025 WallCraft. All rights reserved.
+              © 2025 CodeCraft. All rights reserved.
             </p>
           </div>
         </div>
