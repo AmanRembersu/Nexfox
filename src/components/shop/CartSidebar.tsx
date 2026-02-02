@@ -61,8 +61,8 @@ const CartSidebar = () => {
 
   const downloadPurchasedItems = async (purchasedItems: CartItem[]) => {
     toast({
-      title: "Downloading your purchases...",
-      description: `Starting download of ${purchasedItems.length} item(s).`,
+      title: "Downloading your templates...",
+      description: `Starting download of ${purchasedItems.length} template(s).`,
     });
 
     let successCount = 0;
@@ -127,8 +127,8 @@ const CartSidebar = () => {
       key: razorpayKeyId,
       amount: Math.round(totalPrice * 100), // Amount in paise
       currency: "INR",
-      name: "Pincraft",
-      description: `Purchase of ${totalItems} digital item(s)`,
+      name: "CodeCraft",
+      description: `Purchase of ${totalItems} template(s)`,
       image: "/favicon.ico",
       handler: async function (response: any) {
         toast({
@@ -191,7 +191,7 @@ const CartSidebar = () => {
             <ShoppingBag className="w-16 h-16 text-muted-foreground mb-4" />
             <h3 className="text-lg font-medium mb-2">Your cart is empty</h3>
             <p className="text-muted-foreground text-sm mb-4">
-              Add some digital products to get started!
+              Add some templates to get started!
             </p>
             <Button onClick={() => setIsCartOpen(false)}>
               Continue Shopping
@@ -280,7 +280,7 @@ const CartSidebar = () => {
               </Button>
 
               <p className="text-xs text-center text-muted-foreground">
-                Secure payment powered by Razorpay • Files download after payment
+                Secure payment powered by Razorpay • Source code downloads after payment
               </p>
             </div>
           </>

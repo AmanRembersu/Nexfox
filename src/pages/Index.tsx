@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Code } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/layout/Header";
 import PinCard from "@/components/gallery/PinCard";
@@ -26,24 +26,24 @@ const Index = () => {
         <div className="container relative">
           <div className="max-w-3xl mx-auto text-center animate-fade-up" style={{ opacity: 0 }}>
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" />
-              Premium 8K Resolution
+              <Code className="w-4 h-4" />
+              Production-Ready Code
             </div>
             <h1 className="font-display text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Stunning <span className="text-primary">8K Wallpapers</span> for Your Screens
+              Premium <span className="text-primary">Website Templates</span> for Developers
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Transform your desktop and mobile with ultra high-resolution wallpapers. Curated collections from world-class photographers.
+              Launch faster with production-ready React, Next.js, and Vue templates. Clean code, modern design, instant download.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link to="/shop">
                 <Button className="btn-primary px-8 py-6 text-base gap-2">
-                  Browse Wallpapers
+                  Browse Templates
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Button variant="outline" className="px-8 py-6 text-base rounded-full">
-                View Gallery
+                View Demos
               </Button>
             </div>
           </div>
@@ -54,7 +54,7 @@ const Index = () => {
       <section className="py-6 border-y border-border bg-card/50">
         <div className="container">
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide justify-center flex-wrap">
-            {["All", "Nature", "Space", "Abstract", "Minimal", "City", "Ocean", "Mountains"].map((cat) => (
+            {["All", "Landing", "Portfolio", "Dashboard", "E-commerce", "SaaS", "Blog"].map((cat) => (
               <Button
                 key={cat}
                 variant={cat === "All" ? "default" : "secondary"}
@@ -105,10 +105,10 @@ const Index = () => {
         <div className="container">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-              Sell Your 8K Wallpapers
+              Sell Your Templates
             </h2>
             <p className="text-primary-foreground/80 mb-8">
-              Join talented photographers selling premium wallpapers on WallCraft. Easy setup, instant payments.
+              Join talented developers selling premium templates on CodeCraft. Easy setup, instant payments.
             </p>
             <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-8 py-6 text-base">
               Start Selling Today
@@ -123,9 +123,9 @@ const Index = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold">W</span>
+                <span className="text-primary-foreground font-display font-bold">C</span>
               </div>
-              <span className="font-display text-lg font-semibold">WallCraft</span>
+              <span className="font-display text-lg font-semibold">CodeCraft</span>
             </div>
             <div className="flex gap-8 text-sm text-muted-foreground">
               <a href="#" className="hover:text-foreground transition-colors">About</a>
@@ -134,7 +134,7 @@ const Index = () => {
               <a href="#" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">
-              © 2025 WallCraft. All rights reserved.
+              © 2025 CodeCraft. All rights reserved.
             </p>
           </div>
         </div>
