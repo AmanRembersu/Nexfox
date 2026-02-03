@@ -87,6 +87,7 @@ interface ProductFormData {
   image: string;
   fileUrl: string;
   previewUrl: string;
+  demoVideoUrl: string;
   description: string;
   rating: string;
   reviews: string;
@@ -102,6 +103,7 @@ const initialFormData: ProductFormData = {
   image: "",
   fileUrl: "",
   previewUrl: "",
+  demoVideoUrl: "",
   description: "",
   rating: "4.5",
   reviews: "0",
@@ -148,6 +150,7 @@ const Admin = () => {
       image: product.image,
       fileUrl: product.fileUrl,
       previewUrl: product.previewUrl,
+      demoVideoUrl: product.demoVideoUrl || "",
       description: product.description || "",
       rating: product.rating.toString(),
       reviews: product.reviews.toString(),
@@ -179,6 +182,7 @@ const Admin = () => {
       image: formData.image,
       fileUrl: formData.fileUrl,
       previewUrl: formData.previewUrl,
+      demoVideoUrl: formData.demoVideoUrl || undefined,
       description: formData.description,
       rating: parseFloat(formData.rating),
       reviews: parseInt(formData.reviews),
@@ -408,7 +412,7 @@ const Admin = () => {
                       </div>
                     </div>
                     <div>
-                      <Label htmlFor="price">Price ($)</Label>
+                      <Label htmlFor="price">Price (₹)</Label>
                       <Input
                         id="price"
                         type="number"
@@ -423,7 +427,7 @@ const Admin = () => {
                     </div>
                     <div>
                       <Label htmlFor="originalPrice">
-                        Original Price ($) - Optional
+                        Original Price (₹) - Optional
                       </Label>
                       <Input
                         id="originalPrice"
@@ -482,6 +486,22 @@ const Admin = () => {
                       <p className="text-xs text-muted-foreground mt-1">
                         Place ZIP files in public/downloads/ folder and reference
                         them as /downloads/filename.zip
+                      </p>
+                    </div>
+                    <div className="col-span-2">
+                      <Label htmlFor="demoVideoUrl">
+                        YouTube Demo Video URL (Optional)
+                      </Label>
+                      <Input
+                        id="demoVideoUrl"
+                        value={formData.demoVideoUrl}
+                        onChange={(e) =>
+                          setFormData({ ...formData, demoVideoUrl: e.target.value })
+                        }
+                        placeholder="https://www.youtube.com/watch?v=..."
+                      />
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Link to a YouTube video demonstrating the template
                       </p>
                     </div>
                     <div>
@@ -602,10 +622,10 @@ const Admin = () => {
                       </TableCell>
                       <TableCell>
                         <div>
-                          <span className="font-medium">${product.price}</span>
+                          <span className="font-medium">₹{product.price}</span>
                           {product.originalPrice && (
                             <span className="text-sm text-muted-foreground line-through ml-2">
-                              ${product.originalPrice}
+                              ₹{product.originalPrice}
                             </span>
                           )}
                         </div>

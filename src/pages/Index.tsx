@@ -1,20 +1,14 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Code } from "lucide-react";
+import { ArrowRight, Code, Play, Star, Download, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
-import PinCard from "@/components/gallery/PinCard";
-import { galleryPins } from "@/data/mockData";
+import { useProducts } from "@/contexts/ProductContext";
 
 const Index = () => {
-  const [visiblePins, setVisiblePins] = useState(12);
-
-  const loadMore = () => {
-    setVisiblePins((prev) => Math.min(prev + 8, galleryPins.length * 2));
-  };
-
-  // Double the pins for demo
-  const allPins = [...galleryPins, ...galleryPins.map(p => ({ ...p, id: p.id + 100 }))];
+  const { products } = useProducts();
+  const featuredProducts = products.slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background">
@@ -42,61 +36,166 @@ const Index = () => {
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
-              <Button variant="outline" className="px-8 py-6 text-base rounded-full">
-                View Demos
-              </Button>
+              <a 
+                href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                <Button variant="outline" className="px-8 py-6 text-base rounded-full gap-2">
+                  <Play className="w-4 h-4" />
+                  Watch Tutorial
+                </Button>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Categories Pills */}
-      <section className="py-6 border-y border-border bg-card/50">
+      {/* Tutorial Video Section */}
+      <section className="py-12 bg-card/50 border-y border-border">
         <div className="container">
-          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide justify-center flex-wrap">
-            {["All", "Landing", "Portfolio", "Dashboard", "E-commerce", "SaaS", "Blog"].map((cat) => (
-              <Button
-                key={cat}
-                variant={cat === "All" ? "default" : "secondary"}
-                className={`rounded-full whitespace-nowrap ${cat === "All" ? 'bg-primary' : ''}`}
-              >
-                {cat}
-              </Button>
-            ))}
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-8">
+              <Badge variant="secondary" className="mb-4">
+                <Play className="w-3 h-3 mr-1" />
+                Video Tutorial
+              </Badge>
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+                Learn How to Use CodeCraft Templates
+              </h2>
+              <p className="text-muted-foreground">
+                Watch our comprehensive tutorial to get started with your new template in minutes
+              </p>
+            </div>
+            <a 
+              href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="block group"
+            >
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-charcoal shadow-xl">
+                <img 
+                  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200" 
+                  alt="CodeCraft Tutorial"
+                  className="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity"
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <Play className="w-8 h-8 text-primary-foreground ml-1" />
+                  </div>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-charcoal/90 to-transparent">
+                  <h3 className="text-white font-semibold text-lg">CodeCraft Tutorial: Getting Started</h3>
+                  <p className="text-white/70 text-sm">Learn how to customize and deploy your template</p>
+                </div>
+              </div>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Masonry Gallery */}
-      <section className="py-12">
+      {/* Features Section */}
+      <section className="py-16">
         <div className="container">
-          <div className="masonry-grid">
-            {allPins.slice(0, visiblePins).map((pin, index) => (
-              <PinCard
-                key={pin.id}
-                image={pin.image}
-                title={pin.title}
-                author={pin.author}
-                height={pin.height}
-                isPremium={pin.isPremium}
-                price={pin.price}
-                delay={index * 50}
-              />
+          <div className="text-center mb-12">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+              Why Choose CodeCraft?
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Premium templates designed for developers who value quality and speed
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <Card className="text-center p-6">
+              <CardContent className="pt-4">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <Code className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="font-semibold mb-2">Clean Code</h3>
+                <p className="text-sm text-muted-foreground">
+                  Well-structured, documented code following best practices
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="text-center p-6">
+              <CardContent className="pt-4">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <Download className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="font-semibold mb-2">Instant Download</h3>
+                <p className="text-sm text-muted-foreground">
+                  Get your source code ZIP instantly after purchase
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="text-center p-6">
+              <CardContent className="pt-4">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <Zap className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="font-semibold mb-2">Production Ready</h3>
+                <p className="text-sm text-muted-foreground">
+                  Deploy to production right away with minimal setup
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Templates */}
+      <section className="py-16 bg-secondary/30">
+        <div className="container">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
+                Featured Templates
+              </h2>
+              <p className="text-muted-foreground">
+                Our most popular and highest-rated templates
+              </p>
+            </div>
+            <Link to="/shop">
+              <Button variant="outline" className="rounded-full gap-2">
+                View All
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featuredProducts.map((product) => (
+              <Link to="/shop" key={product.id}>
+                <Card className="overflow-hidden group cursor-pointer card-hover">
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <img 
+                      src={product.image} 
+                      alt={product.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <CardContent className="p-4">
+                    <div className="flex gap-1 mb-2">
+                      {product.techStack.slice(0, 2).map((tech) => (
+                        <Badge key={tech} variant="secondary" className="text-xs capitalize">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                    <h3 className="font-medium text-sm line-clamp-1 mb-1 group-hover:text-primary transition-colors">
+                      {product.title}
+                    </h3>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1">
+                        <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                        <span className="text-sm">{product.rating}</span>
+                      </div>
+                      <span className="font-bold text-primary">₹{product.price}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
-
-          {/* Load More */}
-          {visiblePins < allPins.length && (
-            <div className="text-center mt-12">
-              <Button
-                onClick={loadMore}
-                variant="outline"
-                className="rounded-full px-8"
-              >
-                Load More
-              </Button>
-            </div>
-          )}
         </div>
       </section>
 

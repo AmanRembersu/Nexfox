@@ -219,7 +219,7 @@ const CartSidebar = () => {
                     </p>
                     <div className="flex items-center justify-between mt-2">
                       <span className="font-bold text-primary">
-                        ${item.price}
+                        ₹{item.price}
                       </span>
                       <div className="flex items-center gap-1">
                         <Button
@@ -263,12 +263,12 @@ const CartSidebar = () => {
             <div className="border-t pt-4 space-y-4">
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Subtotal</span>
-                <span className="font-medium">${totalPrice.toFixed(2)}</span>
+                <span className="font-medium">₹{totalPrice.toFixed(2)}</span>
               </div>
               <Separator />
               <div className="flex justify-between text-lg font-bold">
                 <span>Total</span>
-                <span className="text-primary">${totalPrice.toFixed(2)}</span>
+                <span className="text-primary">₹{totalPrice.toFixed(2)}</span>
               </div>
 
               <Button

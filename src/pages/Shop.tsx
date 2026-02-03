@@ -108,6 +108,7 @@ const Shop = () => {
                   reviews={product.reviews}
                   previewUrl={product.previewUrl}
                   fileUrl={product.fileUrl}
+                  demoVideoUrl={product.demoVideoUrl}
                   delay={index * 100}
                 />
               ))}

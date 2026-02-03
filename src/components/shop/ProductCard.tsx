@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Heart, ShoppingCart, Eye, ExternalLink, Layout, Briefcase, ShoppingBag, LayoutDashboard, FileText, Rocket } from "lucide-react";
+import { Heart, ShoppingCart, ExternalLink, Layout, Briefcase, ShoppingBag, LayoutDashboard, FileText, Rocket, Youtube } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +18,7 @@ interface ProductCardProps {
   reviews?: number;
   previewUrl: string;
   fileUrl: string;
+  demoVideoUrl?: string;
   delay?: number;
 }
 
@@ -61,6 +62,7 @@ const ProductCard = ({
   reviews = 0,
   previewUrl,
   fileUrl,
+  demoVideoUrl,
   delay = 0 
 }: ProductCardProps) => {
   const [isLiked, setIsLiked] = useState(false);
@@ -75,6 +77,13 @@ const ProductCard = ({
   const handlePreview = (e: React.MouseEvent) => {
     e.stopPropagation();
     window.open(previewUrl, "_blank");
+  };
+
+  const handleWatchDemo = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (demoVideoUrl) {
+      window.open(demoVideoUrl, "_blank");
+    }
   };
 
   const discount = originalPrice ? Math.round((1 - price / originalPrice) * 100) : 0;
@@ -122,6 +131,16 @@ const ProductCard = ({
             >
               <ExternalLink className="w-5 h-5 text-foreground" />
             </Button>
+            {demoVideoUrl && (
+              <Button 
+                size="icon" 
+                className="w-10 h-10 rounded-full bg-red-500 hover:bg-red-600"
+                onClick={handleWatchDemo}
+                title="Watch Demo"
+              >
+                <Youtube className="w-5 h-5 text-white" />
+              </Button>
+            )}
             <Button 
               size="icon" 
               className="w-10 h-10 rounded-full bg-primary hover:bg-primary/90"
@@ -180,9 +199,9 @@ const ProductCard = ({
           {/* Price */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-primary">${price}</span>
+              <span className="text-lg font-bold text-primary">₹{price}</span>
               {originalPrice && (
-                <span className="text-sm text-muted-foreground line-through">${originalPrice}</span>
+                <span className="text-sm text-muted-foreground line-through">₹{originalPrice}</span>
               )}
             </div>
             <Button size="sm" className="rounded-full bg-primary hover:bg-primary/90" onClick={handleAddToCart}>
