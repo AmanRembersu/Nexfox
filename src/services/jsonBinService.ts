@@ -1,6 +1,9 @@
 import { Product } from "@/contexts/ProductContext";
 
-const JSONBIN_API_URL = "https://api.jsonbin.io/v3";
+ import { supabase } from "@/integrations/supabase/client";
+ 
+ const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+ const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 // Default products to initialize the bin with
 const defaultProducts: Product[] = [
@@ -131,28 +134,26 @@ const defaultProducts: Product[] = [
   },
 ];
 
-const getApiKey = () => import.meta.env.VITE_JSONBIN_API_KEY || "";
-const getBinId = () => import.meta.env.VITE_JSONBIN_BIN_ID || "";
+ const getEdgeFunctionUrl = () => `${SUPABASE_URL}/functions/v1/products`;
 
 export const jsonBinService = {
   isConfigured: (): boolean => {
-    return Boolean(getApiKey() && getBinId());
+     return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
   },
 
-  // Fetch all products from JSONBin
+   // Fetch all products from MongoDB via Edge Function
   fetchProducts: async (): Promise<Product[]> => {
-    const apiKey = getApiKey();
-    const binId = getBinId();
-
-    if (!apiKey || !binId) {
-      console.warn("JSONBin not configured, using default products");
+     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+       console.warn("Supabase not configured, using default products");
       return defaultProducts;
     }
 
     try {
-      const response = await fetch(`${JSONBIN_API_URL}/b/${binId}/latest`, {
+       const response = await fetch(getEdgeFunctionUrl(), {
+         method: 'GET',
         headers: {
-          "X-Master-Key": apiKey,
+           "apikey": SUPABASE_ANON_KEY,
+           "Content-Type": "application/json",
         },
       });
 
@@ -161,73 +162,94 @@ export const jsonBinService = {
       }
 
       const data = await response.json();
-      return data.record?.products || defaultProducts;
+       return data.products || defaultProducts;
     } catch (error) {
-      console.error("Error fetching from JSONBin:", error);
+       console.error("Error fetching products:", error);
       return defaultProducts;
     }
   },
 
-  // Save products to JSONBin
-  saveProducts: async (products: Product[]): Promise<boolean> => {
-    const apiKey = getApiKey();
-    const binId = getBinId();
-
-    if (!apiKey || !binId) {
-      console.warn("JSONBin not configured, cannot save");
+   // Add a new product via Edge Function
+   addProduct: async (product: Omit<Product, "id">): Promise<Product | null> => {
+     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+       console.warn("Supabase not configured, cannot add product");
+       return null;
+     }
+ 
+     try {
+       const response = await fetch(getEdgeFunctionUrl(), {
+         method: 'POST',
+         headers: {
+           "apikey": SUPABASE_ANON_KEY,
+           "Content-Type": "application/json",
+         },
+         body: JSON.stringify(product),
+       });
+ 
+       if (!response.ok) {
+         throw new Error(`Failed to add product: ${response.status}`);
+       }
+ 
+       const data = await response.json();
+       return data.product;
+     } catch (error) {
+       console.error("Error adding product:", error);
+       return null;
+     }
+   },
+ 
+   // Update a product via Edge Function
+   updateProduct: async (id: number, updates: Partial<Product>): Promise<boolean> => {
+     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+       console.warn("Supabase not configured, cannot update product");
       return false;
     }
 
     try {
-      const response = await fetch(`${JSONBIN_API_URL}/b/${binId}`, {
+       const response = await fetch(getEdgeFunctionUrl(), {
         method: "PUT",
         headers: {
+           "apikey": SUPABASE_ANON_KEY,
           "Content-Type": "application/json",
-          "X-Master-Key": apiKey,
         },
-        body: JSON.stringify({ products }),
+         body: JSON.stringify({ id, ...updates }),
       });
 
       if (!response.ok) {
-        throw new Error(`Failed to save: ${response.status}`);
+         throw new Error(`Failed to update product: ${response.status}`);
       }
 
       return true;
     } catch (error) {
-      console.error("Error saving to JSONBin:", error);
+       console.error("Error updating product:", error);
       return false;
     }
   },
 
-  // Create a new bin (one-time setup)
-  createBin: async (): Promise<string | null> => {
-    const apiKey = getApiKey();
-
-    if (!apiKey) {
-      console.error("API key required to create bin");
-      return null;
+   // Delete a product via Edge Function
+   deleteProduct: async (id: number): Promise<boolean> => {
+     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+       console.warn("Supabase not configured, cannot delete product");
+       return false;
     }
 
     try {
-      const response = await fetch(`${JSONBIN_API_URL}/b`, {
-        method: "POST",
+       const response = await fetch(`${getEdgeFunctionUrl()}?id=${id}`, {
+         method: "DELETE",
         headers: {
+           "apikey": SUPABASE_ANON_KEY,
           "Content-Type": "application/json",
-          "X-Master-Key": apiKey,
-          "X-Bin-Name": "codecraft-templates",
         },
-        body: JSON.stringify({ products: defaultProducts }),
       });
 
       if (!response.ok) {
-        throw new Error(`Failed to create bin: ${response.status}`);
+         throw new Error(`Failed to delete product: ${response.status}`);
       }
 
-      const data = await response.json();
-      return data.metadata.id;
+       return true;
     } catch (error) {
-      console.error("Error creating JSONBin:", error);
-      return null;
+       console.error("Error deleting product:", error);
+       return false;
     }
   },
 
