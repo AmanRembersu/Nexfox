@@ -58,28 +58,27 @@ export const ProductProvider = ({ children }: { children: ReactNode }) => {
     loadProducts();
   }, []);
 
-  const saveProducts = async (newProducts: Product[]) => {
-    setProducts(newProducts);
-    if (jsonBinService.isConfigured()) {
-      await jsonBinService.saveProducts(newProducts);
-    }
-  };
-
   const addProduct = async (product: Omit<Product, "id">) => {
-    const newId = Math.max(...products.map((p) => p.id), 0) + 1;
-    const newProduct = { ...product, id: newId } as Product;
-    await saveProducts([...products, newProduct]);
+     const newProduct = await jsonBinService.addProduct(product);
+     if (newProduct) {
+       setProducts([...products, newProduct]);
+     }
   };
 
   const updateProduct = async (id: number, updates: Partial<Product>) => {
-    const newProducts = products.map((p) =>
-      p.id === id ? { ...p, ...updates } : p
-    );
-    await saveProducts(newProducts);
+     const success = await jsonBinService.updateProduct(id, updates);
+     if (success) {
+       setProducts(products.map((p) =>
+         p.id === id ? { ...p, ...updates } : p
+       ));
+     }
   };
 
   const deleteProduct = async (id: number) => {
-    await saveProducts(products.filter((p) => p.id !== id));
+     const success = await jsonBinService.deleteProduct(id);
+     if (success) {
+       setProducts(products.filter((p) => p.id !== id));
+     }
   };
 
   const getProduct = (id: number) => products.find((p) => p.id === id);
