@@ -36,9 +36,9 @@ const Index = () => {
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
-              <a 
-                href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" 
-                target="_blank" 
+              <a
+                href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                target="_blank"
                 rel="noopener noreferrer"
               >
                 <Button variant="outline" className="px-8 py-6 text-base rounded-full gap-2">
@@ -67,15 +67,15 @@ const Index = () => {
                 Watch our comprehensive tutorial to get started with your new template in minutes
               </p>
             </div>
-            <a 
-              href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" 
-              target="_blank" 
+            <a
+              href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+              target="_blank"
               rel="noopener noreferrer"
               className="block group"
             >
               <div className="relative aspect-video rounded-2xl overflow-hidden bg-charcoal shadow-xl">
-                <img 
-                  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200" 
+                <img
+                  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200"
                   alt="CodeCraft Tutorial"
                   className="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity"
                 />
@@ -167,8 +167,8 @@ const Index = () => {
               <Link to="/shop" key={product.id}>
                 <Card className="overflow-hidden group cursor-pointer card-hover">
                   <div className="aspect-[16/10] overflow-hidden">
-                    <img 
-                      src={product.image} 
+                    <img
+                      src={product.image}
                       alt={product.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -200,18 +200,20 @@ const Index = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-charcoal text-primary-foreground">
+      <section className="py-20 bg-charcoal text-primary">
         <div className="container">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-              Sell Your Templates
+              See Every Template in Action
             </h2>
-            <p className="text-primary-foreground/80 mb-8">
-              Join talented developers selling premium templates on CodeCraft. Easy setup, instant payments.
+            <p className="text-primary mb-8">
+              Check out our YouTube playlist with detailed video demos of all available templates.
             </p>
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-8 py-6 text-base">
-              Start Selling Today
-            </Button>
+             <Button variant="outline" className="px-8 py-6 text-base gap-2">
+                  <Play className="w-4 h-4" />
+                  Watch Playlist
+                </Button>
+
           </div>
         </div>
       </section>
