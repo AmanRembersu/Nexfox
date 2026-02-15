@@ -236,7 +236,7 @@ const Admin = () => {
             </div>
             <div>
               <h1 className="font-display text-xl font-semibold">
-                CodeCraft Admin
+                Nexfox Admin
               </h1>
               <p className="text-sm text-muted-foreground">
                 Manage your templates

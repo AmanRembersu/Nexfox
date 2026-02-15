@@ -29,13 +29,13 @@ const Developer = () => {
             {/* Name & Title */}
             <h1 className="font-display text-2xl font-bold mb-2">Aman</h1>
             <p className="text-muted-foreground text-sm mb-6">
-              Developer & Creator of CodeCraft
+              Developer & Creator of Nexfox
             </p>
 
             {/* Description */}
             <div className="bg-secondary/50 rounded-xl p-4 mb-6 text-left">
               <p className="text-sm text-foreground/80 leading-relaxed">
-                Hey! 👋 I'm the developer behind CodeCraft. Passionate about creating 
+                Hey! 👋 I'm the developer behind Nexfox. Passionate about creating 
                 beautiful digital experiences and bringing ideas to life through code. 
                 This platform is built with love to help developers find and share 
                 premium website templates with the world.

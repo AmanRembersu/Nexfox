@@ -161,7 +161,7 @@ const Shop = () => {
               <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                 <span className="text-primary-foreground font-display font-bold">C</span>
               </div>
-              <span className="font-display text-lg font-semibold">CodeCraft</span>
+              <span className="font-display text-lg font-semibold">Nexfox</span>
             </div>
             <div className="flex gap-8 text-sm text-muted-foreground">
               <a href="#" className="hover:text-foreground transition-colors">About</a>
@@ -170,7 +170,7 @@ const Shop = () => {
               <a href="#" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">
-              © 2025 CodeCraft. All rights reserved.
+              © 2025 Nexfox. All rights reserved.
             </p>
           </div>
         </div>

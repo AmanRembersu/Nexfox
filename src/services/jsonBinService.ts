@@ -11,7 +11,7 @@ const defaultProducts: Product[] = [
     id: 1,
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600",
     title: "SaaS Dashboard Pro - Admin Template",
-    creator: "CodeCraft Studio",
+    creator: "Nexfox Studio",
     price: 4999,
     originalPrice: 9999,
     category: "dashboard",

@@ -61,7 +61,7 @@ const Index = () => {
                 Video Tutorial
               </Badge>
               <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
-                Learn How to Use CodeCraft Templates
+                Learn How to Use Nexfox Templates
               </h2>
               <p className="text-muted-foreground">
                 Watch our comprehensive tutorial to get started with your new template in minutes
@@ -76,7 +76,7 @@ const Index = () => {
               <div className="relative aspect-video rounded-2xl overflow-hidden bg-charcoal shadow-xl">
                 <img
                   src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200"
-                  alt="CodeCraft Tutorial"
+                  alt="Nexfox Tutorial"
                   className="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity"
                 />
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -85,7 +85,7 @@ const Index = () => {
                   </div>
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-charcoal/90 to-transparent">
-                  <h3 className="text-white font-semibold text-lg">CodeCraft Tutorial: Getting Started</h3>
+                  <h3 className="text-white font-semibold text-lg">Nexfox Tutorial: Getting Started</h3>
                   <p className="text-white/70 text-sm">Learn how to customize and deploy your template</p>
                 </div>
               </div>
@@ -99,7 +99,7 @@ const Index = () => {
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
-              Why Choose CodeCraft?
+              Why Choose Nexfox?
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Premium templates designed for developers who value quality and speed
@@ -226,7 +226,7 @@ const Index = () => {
               <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                 <span className="text-primary-foreground font-display font-bold">C</span>
               </div>
-              <span className="font-display text-lg font-semibold">CodeCraft</span>
+              <span className="font-display text-lg font-semibold">Nexfox</span>
             </div>
             <div className="flex gap-8 text-sm text-muted-foreground">
               <a href="#" className="hover:text-foreground transition-colors">About</a>
@@ -235,7 +235,7 @@ const Index = () => {
               <a href="#" className="hover:text-foreground transition-colors">Contact</a>
             </div>
             <p className="text-sm text-muted-foreground">
-              © 2025 CodeCraft. All rights reserved.
+              © 2025 Nexfox. All rights reserved.
             </p>
           </div>
         </div>

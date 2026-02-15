@@ -127,7 +127,7 @@ const CartSidebar = () => {
       key: razorpayKeyId,
       amount: Math.round(totalPrice * 100), // Amount in paise
       currency: "INR",
-      name: "CodeCraft",
+      name: "Nexfox",
       description: `Purchase of ${totalItems} template(s)`,
       image: "/favicon.ico",
       handler: async function (response: any) {

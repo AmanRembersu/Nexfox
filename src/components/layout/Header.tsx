@@ -23,7 +23,7 @@ const Header = () => {
               <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center">
                 <span className="text-primary-foreground font-display font-bold text-lg">C</span>
               </div>
-              <span className="font-display text-xl font-semibold hidden sm:block">CodeCraft</span>
+              <span className="font-display text-xl font-semibold hidden sm:block">Nexfox</span>
             </Link>
 
             {/* Desktop Navigation */}
