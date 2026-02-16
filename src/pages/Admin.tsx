@@ -231,7 +231,7 @@ const Admin = () => {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
               <span className="text-primary-foreground font-display font-bold text-lg">
-                C
+                N
               </span>
             </div>
             <div>

@@ -211,7 +211,7 @@ const Index = () => {
             </p>
              <Button variant="outline" className="px-8 py-6 text-base gap-2">
                   <Play className="w-4 h-4" />
-                  Watch Playlist
+                 <a href="https://www.youtube.com/playlist?list=PLA845Li4n3RgxkEZJsDjNuJ_eNJQXo6nc">Watch Playlist</a>
                 </Button>
 
           </div>
