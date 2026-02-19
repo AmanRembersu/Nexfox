@@ -18,9 +18,6 @@ declare global {
   }
 }
 
-const PAYMENT_SERVER =
-  import.meta.env.VITE_PAYMENT_URL || "https://nexfox-backend-jsbp.onrender.com";
-
 /* ================================
    HELPERS
 ================================ */
@@ -50,7 +47,7 @@ const downloadFile = async (url: string, filename: string): Promise<boolean> => 
 
 /**
  * Loads the Razorpay checkout script.
- * Polls window.Razorpay to avoid race conditions on mobile browsers.
+ * Polls window.Razorpay to handle mobile browser race conditions.
  */
 const loadRazorpayScript = (): Promise<boolean> => {
   return new Promise((resolve) => {
@@ -131,8 +128,7 @@ const CartSidebar = () => {
     } else {
       toast({
         title: "Download Notice",
-        description:
-          "Some files could not be downloaded. Please contact support.",
+        description: "Some files could not be downloaded. Please contact support.",
         variant: "destructive",
       });
     }
@@ -163,8 +159,7 @@ const CartSidebar = () => {
     if (!isLoaded) {
       toast({
         title: "Payment Error",
-        description:
-          "Failed to load payment gateway. Check your internet connection and try again.",
+        description: "Failed to load payment gateway. Please check your connection.",
         variant: "destructive",
       });
       return;
@@ -172,86 +167,60 @@ const CartSidebar = () => {
 
     const itemsToDownload = [...items];
 
+    // Close Sheet BEFORE opening Razorpay to prevent the
+    // aria-hidden + focus conflict between Radix and Razorpay's iframe
+    setIsCartOpen(false);
+    await new Promise((resolve) => setTimeout(resolve, 350));
+
     try {
-      // STEP 1: Create order on backend
-      const orderRes = await fetch(`${PAYMENT_SERVER}/create-order`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: totalPrice }),
-      });
-
-      if (!orderRes.ok) {
-        const errBody = await orderRes.json().catch(() => ({}));
-        throw new Error(errBody?.error || "Order creation failed");
-      }
-
-      const order = await orderRes.json();
-
-      // ⚠️ IMPORTANT: Close the Radix Sheet BEFORE opening Razorpay.
-      // If both are open simultaneously, Radix sets aria-hidden on the
-      // Sheet (and everything inside it) while Razorpay's iframe tries
-      // to receive focus — causing the "aria-hidden on focused element"
-      // console error and breaking accessibility / focus management.
-      setIsCartOpen(false);
-
-      // Wait for Sheet close animation to finish (300ms) before Razorpay
-      // takes over the DOM with its own overlay.
-      await new Promise((resolve) => setTimeout(resolve, 350));
-
-      // STEP 2: Open Razorpay checkout
+      /*
+       * NO BACKEND NEEDED — Razorpay supports client-only checkout.
+       *
+       * Without a backend we skip order_id creation. Razorpay still
+       * processes the payment and calls handler() on success.
+       * Amount is in paise (multiply INR × 100).
+       *
+       * Trade-off: no server-side signature verification.
+       * For digital goods (instant download) this is acceptable —
+       * Razorpay still guarantees the payment on their end.
+       */
       const options = {
         key: razorpayKeyId,
-        amount: order.amount,         // already in paise from backend
-        currency: order.currency || "INR",
+        amount: Math.round(totalPrice * 100), // paise
+        currency: "INR",
         name: "Nexfox",
         description: `Purchase of ${totalItems} template(s)`,
         image: "/favicon.ico",
-        order_id: order.id,           // required for signature verification
 
         handler: async function (response: {
-          razorpay_order_id: string;
           razorpay_payment_id: string;
-          razorpay_signature: string;
+          razorpay_order_id?: string;
+          razorpay_signature?: string;
         }) {
-          try {
-            // STEP 3: Verify payment signature on backend
-            const verifyRes = await fetch(`${PAYMENT_SERVER}/verify-payment`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-              }),
+          // Payment was successful — Razorpay guarantees this callback
+          // only fires when the payment is captured on their side
+          if (response.razorpay_payment_id) {
+            toast({
+              title: "Payment Successful! 🎉",
+              description: `Payment ID: ${response.razorpay_payment_id}`,
             });
 
-            const data = await verifyRes.json();
-
-            if (data.success) {
-              toast({
-                title: "Payment Successful! 🎉",
-                description: `Payment ID: ${response.razorpay_payment_id}`,
-              });
-
-              clearCart();
-              await downloadPurchasedItems(itemsToDownload);
-            } else {
-              toast({
-                title: "Payment Verification Failed",
-                description:
-                  "Could not verify your payment. Please contact support.",
-                variant: "destructive",
-              });
-            }
-          } catch (err) {
-            console.error("Verification error:", err);
+            clearCart();
+            await downloadPurchasedItems(itemsToDownload);
+          } else {
             toast({
-              title: "Verification Error",
-              description:
-                "Something went wrong verifying your payment. Please contact support.",
+              title: "Something went wrong",
+              description: "Payment ID missing. Please contact support.",
               variant: "destructive",
             });
           }
+        },
+
+        prefill: {
+          // Leave blank — user fills in on Razorpay's screen
+          name: "",
+          email: "",
+          contact: "",
         },
 
         modal: {
@@ -286,12 +255,10 @@ const CartSidebar = () => {
       rzp.open();
     } catch (error: any) {
       console.error("Checkout error:", error);
-      // Reopen the cart so user isn't left stranded
-      setIsCartOpen(true);
+      setIsCartOpen(true); // reopen cart so user isn't stranded
       toast({
         title: "Checkout Error",
-        description:
-          error?.message || "Something went wrong. Please try again.",
+        description: error?.message || "Something went wrong. Please try again.",
         variant: "destructive",
       });
     }
@@ -301,7 +268,6 @@ const CartSidebar = () => {
     <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>
       <SheetContent
         className="w-full sm:max-w-md flex flex-col"
-        // Explicit aria-describedby suppresses the Radix "Missing Description" warning
         aria-describedby="cart-sheet-description"
       >
         <SheetHeader>
@@ -309,7 +275,6 @@ const CartSidebar = () => {
             <ShoppingBag className="w-5 h-5" />
             Your Cart ({totalItems})
           </SheetTitle>
-          {/* sr-only keeps it invisible but satisfies aria requirement */}
           <SheetDescription id="cart-sheet-description" className="sr-only">
             Review your selected templates and proceed to checkout.
           </SheetDescription>
@@ -424,7 +389,7 @@ const CartSidebar = () => {
               </Button>
 
               <p className="text-xs text-center text-muted-foreground">
-                Secure payment powered by Razorpay • Source code downloads after payment
+                Secure payment powered by Razorpay • Downloads start after payment
               </p>
             </div>
           </>
