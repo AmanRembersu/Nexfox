@@ -1,10 +1,11 @@
-import { X, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
+  SheetDescription,
 } from "@/components/ui/sheet";
 import { useCart, CartItem } from "@/contexts/CartContext";
 import { Separator } from "@/components/ui/separator";
@@ -49,21 +50,14 @@ const downloadFile = async (url: string, filename: string): Promise<boolean> => 
 
 /**
  * Loads the Razorpay checkout script.
- * Waits for window.Razorpay to actually be defined before resolving,
- * which fixes a race condition on mobile browsers.
+ * Polls window.Razorpay to avoid race conditions on mobile browsers.
  */
 const loadRazorpayScript = (): Promise<boolean> => {
   return new Promise((resolve) => {
-    // Already loaded and ready
     if (window.Razorpay) {
       resolve(true);
       return;
     }
-
-    // Script tag exists but window.Razorpay isn't ready — poll for it
-    const existingScript = document.querySelector(
-      'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
-    );
 
     const waitForRazorpay = (tries = 0) => {
       if (window.Razorpay) {
@@ -75,12 +69,15 @@ const loadRazorpayScript = (): Promise<boolean> => {
       }
     };
 
+    const existingScript = document.querySelector(
+      'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
+    );
+
     if (existingScript) {
       waitForRazorpay();
       return;
     }
 
-    // Inject fresh script
     const script = document.createElement("script");
     script.src = "https://checkout.razorpay.com/v1/checkout.js";
     script.async = true;
@@ -134,7 +131,8 @@ const CartSidebar = () => {
     } else {
       toast({
         title: "Download Notice",
-        description: "Some files could not be downloaded. Please contact support.",
+        description:
+          "Some files could not be downloaded. Please contact support.",
         variant: "destructive",
       });
     }
@@ -172,7 +170,6 @@ const CartSidebar = () => {
       return;
     }
 
-    // Snapshot cart before clearing
     const itemsToDownload = [...items];
 
     try {
@@ -190,15 +187,26 @@ const CartSidebar = () => {
 
       const order = await orderRes.json();
 
+      // ⚠️ IMPORTANT: Close the Radix Sheet BEFORE opening Razorpay.
+      // If both are open simultaneously, Radix sets aria-hidden on the
+      // Sheet (and everything inside it) while Razorpay's iframe tries
+      // to receive focus — causing the "aria-hidden on focused element"
+      // console error and breaking accessibility / focus management.
+      setIsCartOpen(false);
+
+      // Wait for Sheet close animation to finish (300ms) before Razorpay
+      // takes over the DOM with its own overlay.
+      await new Promise((resolve) => setTimeout(resolve, 350));
+
       // STEP 2: Open Razorpay checkout
       const options = {
         key: razorpayKeyId,
-        amount: order.amount,        // already in paise from backend
+        amount: order.amount,         // already in paise from backend
         currency: order.currency || "INR",
         name: "Nexfox",
         description: `Purchase of ${totalItems} template(s)`,
         image: "/favicon.ico",
-        order_id: order.id,          // required for signature verification
+        order_id: order.id,           // required for signature verification
 
         handler: async function (response: {
           razorpay_order_id: string;
@@ -226,12 +234,12 @@ const CartSidebar = () => {
               });
 
               clearCart();
-              setIsCartOpen(false);
               await downloadPurchasedItems(itemsToDownload);
             } else {
               toast({
                 title: "Payment Verification Failed",
-                description: "Could not verify your payment. Please contact support.",
+                description:
+                  "Could not verify your payment. Please contact support.",
                 variant: "destructive",
               });
             }
@@ -239,7 +247,8 @@ const CartSidebar = () => {
             console.error("Verification error:", err);
             toast({
               title: "Verification Error",
-              description: "Something went wrong verifying your payment. Please contact support.",
+              description:
+                "Something went wrong verifying your payment. Please contact support.",
               variant: "destructive",
             });
           }
@@ -252,7 +261,6 @@ const CartSidebar = () => {
               description: "You closed the payment window.",
             });
           },
-          // Improves mobile UX: prevent back-button from closing modal unintentionally
           escape: false,
           animation: true,
         },
@@ -278,9 +286,12 @@ const CartSidebar = () => {
       rzp.open();
     } catch (error: any) {
       console.error("Checkout error:", error);
+      // Reopen the cart so user isn't left stranded
+      setIsCartOpen(true);
       toast({
         title: "Checkout Error",
-        description: error?.message || "Something went wrong. Please try again.",
+        description:
+          error?.message || "Something went wrong. Please try again.",
         variant: "destructive",
       });
     }
@@ -288,12 +299,20 @@ const CartSidebar = () => {
 
   return (
     <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>
-      <SheetContent className="w-full sm:max-w-md flex flex-col">
+      <SheetContent
+        className="w-full sm:max-w-md flex flex-col"
+        // Explicit aria-describedby suppresses the Radix "Missing Description" warning
+        aria-describedby="cart-sheet-description"
+      >
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
             <ShoppingBag className="w-5 h-5" />
             Your Cart ({totalItems})
           </SheetTitle>
+          {/* sr-only keeps it invisible but satisfies aria requirement */}
+          <SheetDescription id="cart-sheet-description" className="sr-only">
+            Review your selected templates and proceed to checkout.
+          </SheetDescription>
         </SheetHeader>
 
         {items.length === 0 ? (
@@ -343,11 +362,15 @@ const CartSidebar = () => {
                           onClick={() =>
                             updateQuantity(item.id, item.quantity - 1)
                           }
+                          aria-label="Decrease quantity"
                         >
                           <Minus className="w-3 h-3" />
                         </Button>
 
-                        <span className="w-6 text-center text-sm">
+                        <span
+                          className="w-6 text-center text-sm"
+                          aria-label={`Quantity: ${item.quantity}`}
+                        >
                           {item.quantity}
                         </span>
 
@@ -358,6 +381,7 @@ const CartSidebar = () => {
                           onClick={() =>
                             updateQuantity(item.id, item.quantity + 1)
                           }
+                          aria-label="Increase quantity"
                         >
                           <Plus className="w-3 h-3" />
                         </Button>
@@ -367,6 +391,7 @@ const CartSidebar = () => {
                           size="icon"
                           className="h-6 w-6 text-destructive hover:text-destructive"
                           onClick={() => removeFromCart(item.id)}
+                          aria-label={`Remove ${item.title} from cart`}
                         >
                           <Trash2 className="w-3 h-3" />
                         </Button>
