@@ -1,73 +1,48 @@
-# Welcome to your Lovable project
+# Nexfox Templates Repo (Private – Internal Only)
 
-## Project info
+**This repo is PRIVATE and for my (Aman's) use only.**  
+No public access, no forks, no clones from outsiders. Templates are sold and delivered via nexfox.vercel.app (direct ZIP downloads after payment).
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Overview
+This is the master source for all Nexfox templates.  
+Each subfolder = one template/product (e.g., `food-ordering-app/`, `ember-oak-restaurant/`, etc.).
 
-## How can I edit this code?
+## How I Build & Export for Sales
+1. Develop/update in the subfolder.
+2. Test locally (e.g., `npm install`, `npm run dev`).
+3. Clean up: Remove any dev-only files (.git, node_modules refs, personal notes).
+4. Bundle: Zip the folder (exclude heavy node_modules if included; buyers install themselves).
+5. Upload ZIP to Vercel/Storage for download links.
+6. Update product page on nexfox.vercel.app with new version, price, demo.
 
-There are several ways of editing your application.
+## Buyer Rights (Copy-Paste to Site Terms)
+Once purchased and downloaded:
+- Full unrestricted rights: Use, modify, resell, redistribute, rebrand, bundle, share, give away — do whatever the fuck they want.
+- No limits from me/Nexfox.
+- Perpetual access to the version they bought.
+- Future updates = new purchase (discounts possible).
 
-**Use Lovable**
+See site Terms/Products & Licenses + IP sections for full wording.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Third-Party Assets Reminder
+Check each template's `LICENSE-THIRD-PARTY.md` or docs:
+- Fonts (e.g., Google Fonts) → usually free/commercial OK.
+- Icons/Images (e.g., Heroicons, Unsplash) → check redistribution rules.
+- Code libs (React, Tailwind) → MIT/Apache, fine to redistribute.
+Buyers handle any third-party restrictions independently.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Versioning / Changelog
+- Use tags like `v1.0.0-food-app` for releases.
+- Bump when major changes (features, breaking UI).
+- Minor fixes → just update ZIP without tag if small.
 
-**Use your preferred IDE**
+## Tools/Setup
+- Node 18+
+- pnpm / npm
+- Tailwind + React/Next.js base
+- Vercel for previews/demos
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Last major update: [Add date when you update]
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Aman – Feb 2026 
+If I forget something, blame past me.

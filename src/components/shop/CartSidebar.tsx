@@ -19,7 +19,7 @@ declare global {
 
 // 🔥 CHANGE THIS WHEN YOU DEPLOY BACKEND
 const PAYMENT_SERVER =
-  import.meta.env.VITE_PAYMENT_URL || "http://localhost:5000";
+  import.meta.env.VITE_PAYMENT_URL || "https://nexfox-backend-jsbp.onrender.com";
 
 const downloadFile = async (url: string, filename: string) => {
   try {
