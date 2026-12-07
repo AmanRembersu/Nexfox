@@ -224,27 +224,6 @@
        );
      }
  
-     // PUT - Update product
-     if (method === 'PUT') {
-       const body = await req.json();
-       const { id, ...updates } = body;
-       
-       if (!id) {
-         return new Response(
-           JSON.stringify({ error: 'Product ID is required' }),
-           { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-         );
-       }
-       
-       const collection = await getCollection();
-       await collection.updateOne({ id: Number(id) }, { $set: updates });
-       
-       return new Response(
-         JSON.stringify({ success: true }),
-         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-       );
-     }
- 
      // DELETE - Delete product
      if (method === 'DELETE') {
        const id = url.searchParams.get('id');
